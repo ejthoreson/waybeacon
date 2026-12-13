@@ -1,8 +1,10 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import axe from 'axe-core';
 import { haversineMiles } from '../modules/graph/Haversine';
 import { buildAnchorClusters } from '../modules/graph/ProximityBundler';
 import { performQuickExit, QUICK_EXIT_URL } from '../components/QuickExit';
+import { OfflineBadge } from '../components/OfflineBadge';
 import {
   CORE_NEED_CHOICES,
   IDENTITY_CHOICES,
@@ -136,5 +138,30 @@ describe('WayBeacon core invariants', () => {
     const stored = window.localStorage.getItem('waybeacon.local.v1') ?? '';
     expect(stored).toContain('"calmMode":true');
     expect(stored).toContain('"doc_birth_cert":true');
+  });
+
+  it('shows a calm offline status badge when the browser disconnects', () => {
+    const onLineSpy = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false);
+    render(<OfflineBadge />);
+    expect(screen.getByRole('status')).toHaveTextContent(/Offline mode/i);
+    onLineSpy.mockRestore();
+  });
+
+  it('passes axe-core WCAG accessibility checks across all tabs and Calm Mode', async () => {
+    const { container } = render(<App />);
+
+    // Triage view (Warm Daylight)
+    const triageAudit = await axe.run(container, {
+      rules: { 'color-contrast': { enabled: false } }, // jsdom does not compute CSS vars
+    });
+    expect(triageAudit.violations).toEqual([]);
+
+    // Transition Packet view in Calm Mode
+    fireEvent.click(screen.getByRole('button', { name: /Calm Mode/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /My Transition Packet/i }));
+    const packetAudit = await axe.run(container, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(packetAudit.violations).toEqual([]);
   });
 });

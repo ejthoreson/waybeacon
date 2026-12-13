@@ -43,7 +43,7 @@ M1 accepted by owner on 2026-12-13 and committed on `implementing-m1`. All accep
 
 Current work mode: closed
 
-Next action: none; M2 continues from `plans/02-m2-offline-pwa.md` and `plans/MASTER_PLAN.md`.
+Next action: none; M2 continues from `plans/archive/02-m2-offline-pwa.md` and `plans/MASTER_PLAN.md`.
 
 ## Plan of work and concrete steps
 

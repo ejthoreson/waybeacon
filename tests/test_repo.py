@@ -107,11 +107,13 @@ class CheckRepoTests(unittest.TestCase):
             client = root / "waybeacon-client"
             client.mkdir()
             (client / "index.html").write_text(
-                '<script src="https://www.googletagmanager.com/gtag/js"></script>\n',
+                '<script src="https://www.googletagmanager.com/gtag/js"></script>\n'
+                '<link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet" />\n',
                 encoding="utf-8",
             )
             errors = check(root)
             self.assertTrue(any("googletagmanager.com" in e for e in errors))
+            self.assertTrue(any("fonts.googleapis.com" in e for e in errors))
 
     def test_forbidden_paths_caught(self) -> None:
         self.assertTrue(forbidden_path(".env"))

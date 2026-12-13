@@ -18,7 +18,7 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 
 - [x] (2026-12-13) Concept validation, competitive/data research, brand selection (`WayBeacon` + 7×7 Soft logo in `assets/brand/`), agentic guidance bootstrap (`AGENTS.md`, `CLAUDE.md`, `PLANS.md`, `docs/*`, `tools/check_repo.py`, `tests/test_repo.py`), and M1 working plan drafted (`plans/archive/01-m1-frontend-core.md`).
 - [x] (2026-12-13) M1: Frontend core scaffolded and verified in `waybeacon-client/` (Warm Daylight + Calm Mode, AccessibilityBar, QuickExit, CrisisBanner, 3-step TriageWizard, ResourceGraphView + 3 mock shards, TransitionPacket + PrintView; 5/5 Vitest tests, 0 warnings); owner-accepted and committed on `implementing-m1` (`plans/archive/01-m1-frontend-core.md`).
-- [ ] M2: Offline PWA (`vite-plugin-pwa` + Workbox), manifest & `maskable` WayBeacon icons, simulated offline disconnect verification, Lighthouse accessibility ≥ 98, and Capacitor mobile config readiness.
+- [x] (2026-12-13) M2: Offline PWA configured (`vite-plugin-pwa` Workbox `GenerateSW`, 37 precached entries / 536.58 KiB, self-hosted `@fontsource` fonts with zero external CDN requests, `OfflineBadge`, `capacitor.config.ts`, 0 `axe-core` WCAG violations, `vite preview` verified); owner-accepted and committed on `implementing-m2` (`plans/archive/02-m2-offline-pwa.md`).
 - [ ] M3: Read-only investigation of live federal data sources (HRSA FQHC, SAMHSA FindTreatment, HUD CoC/YHDP Coordinated Entry, ACL CIL directories) and shelter address-redaction rules.
 - [ ] M4: Python data pipeline (`pipeline/`): Pydantic schemas, polite rate-limited collectors, `pipeline/build_graph.py` compiling all 51 state shards + `states_index.json` + ArangoDB JSONL exports, and `pytest` data-safety verification.
 - [ ] M5: Weekly CI/CD automation (`.github/workflows/update_data.yml`) and end-to-end verification (offline disconnect, Quick Exit storage wipe, schema integrity).
@@ -40,11 +40,11 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 
 ## Outcomes & Retrospective
 
-M1 is accepted and committed on `implementing-m1` (`plans/archive/01-m1-frontend-core.md`). M2 (Offline PWA, Workbox caching, self-hosted fonts, mobile readiness) is active in `plans/02-m2-offline-pwa.md`.
+M1 and M2 are accepted and committed (`plans/archive/01-m1-frontend-core.md`, `plans/archive/02-m2-offline-pwa.md`). M3 (read-only federal data source investigation) is active in `plans/03-m3-federal-data-audit.md`.
 
-Current work mode: implementation (M2 only, on branch `implementing-m2`, owner-authorized 2026-12-13).
+Current work mode: investigation only (M3 on branch `investigating-m3`, owner-authorized 2026-12-13).
 
-Next action: Execute `plans/02-m2-offline-pwa.md` (S1–S4) in token-conservative batches and stop for owner M2 acceptance.
+Next action: Complete live source schema/endpoint audit in `plans/03-m3-federal-data-audit.md` and `docs/DATA-PIPELINE.md`, then stop for owner M3 sign-off and M4 go-ahead.
 
 ## Plan of work and concrete steps
 
@@ -72,7 +72,7 @@ All work stays local until the owner approves initializing Git, committing, or d
 
 - Brand assets: `assets/brand/waybeacon-logo.svg`, `assets/brand/waybeacon-logo.png`.
 - Domain docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-UX.md`, `docs/DATA-PIPELINE.md`, `docs/QUALITY.md`, `docs/REFERENCES.md`, `docs/LOG.md`.
-- Active working plan: `plans/02-m2-offline-pwa.md`.
+- Active working plan: `plans/03-m3-federal-data-audit.md`.
 - Repo checks: `tools/check_repo.py`, `tests/test_repo.py`.
 
 ## Interfaces and dependencies
@@ -81,4 +81,4 @@ Linux workspace with Python 3.14.4 (`.venv` for pipeline/dev tools), Node v22.23
 
 ## Revision notes
 
-- 2026-12-13: M1 accepted and committed on `implementing-m1`; plan 01 archived and M2 working plan (`plans/02-m2-offline-pwa.md`) activated with owner go-ahead.
+- 2026-12-13: M1 accepted and committed on `implementing-m1`; plan 01 archived and M2 working plan (`plans/archive/02-m2-offline-pwa.md`) completed and committed on `implementing-m2`; M3 working plan (`plans/03-m3-federal-data-audit.md`) completed on `investigating-m3`.

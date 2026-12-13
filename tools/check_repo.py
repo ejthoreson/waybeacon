@@ -36,7 +36,6 @@ PLANNED_PATHS = {
     "waybeacon-client/dist/",
     "waybeacon-client/dist/sw.js",
     "waybeacon-client/dist/manifest.webmanifest",
-    "waybeacon-client/capacitor.config.ts",
     "pipeline/",
     "pipeline/build_graph.py",
     "pipeline/collectors/acl_centers_independent_living.py",
@@ -46,6 +45,7 @@ PLANNED_PATHS = {
     "pipeline/exports/arango_edges.jsonl",
     "pipeline/exports/arango_nodes.jsonl",
     "pipeline/fixtures/base_programs.json",
+    "pipeline/fixtures/state_coordinates.json",
     "pipeline/requirements.txt",
     "pipeline/schemas.py",
     "pipeline/tests",
@@ -85,6 +85,8 @@ FORBIDDEN_HTML_MARKERS = (
     "us.i.posthog.com",
     "browser.sentry-cdn.com",
     "cdn.segment.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
 )
 
 WORKING_PLAN_RE = re.compile(r"^\d{2}-.+\.md$")

@@ -18,6 +18,7 @@ node_modules/
 waybeacon-client/node_modules/
 waybeacon-client/dist/
 waybeacon-client/dev-dist/
+*.tsbuildinfo
 *.log
 
 # Local raw scrapes, caches, and temporary scratch data

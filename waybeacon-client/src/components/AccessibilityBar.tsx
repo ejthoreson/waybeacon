@@ -60,7 +60,6 @@ export function AccessibilityBar({
   return (
     <header
       className="no-print sticky top-0 z-[100] border-b border-wb-border bg-wb-card/95 backdrop-blur-sm"
-      role="region"
       aria-label="Accessibility and quick exit toolbar"
     >
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">

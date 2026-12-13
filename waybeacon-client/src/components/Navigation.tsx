@@ -1,5 +1,6 @@
 import { Compass, MapPin, ClipboardCheck } from 'lucide-react';
 import type { ActiveTab } from '../state/useUserStore';
+import { OfflineBadge } from './OfflineBadge';
 
 interface NavigationProps {
   activeTab: ActiveTab;
@@ -33,6 +34,9 @@ export function Navigation({ activeTab, onSelectTab, selectedState }: Navigation
             <p className="text-xs text-wb-muted">
               No login · Saved only on this device · State: {selectedState}
             </p>
+            <div className="mt-1">
+              <OfflineBadge />
+            </div>
           </div>
         </div>
 
