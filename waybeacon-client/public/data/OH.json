@@ -1,0 +1,155 @@
+{
+  "state": "OH",
+  "last_updated_iso": "2026-12-13T00:00:00Z",
+  "nodes": [
+    {
+      "id": "oh_fqhc_columbus_01",
+      "name": "Lower Lights Christian Health Center (FQHC)",
+      "category": "medical",
+      "organization_type": "fqhc",
+      "description_plain": "Community health clinic offering primary care, prescriptions, dental, and counseling on a sliding scale even with no insurance or ID.",
+      "easy_read_bullets": [
+        "Free or low-cost doctors and counseling.",
+        "No health insurance or state ID required.",
+        "Can help connect you to Medicaid coverage."
+      ],
+      "address": "1160 W Broad St",
+      "address_confidential": false,
+      "city": "Columbus",
+      "state": "OH",
+      "zip_code": "43222",
+      "latitude": 39.9584,
+      "longitude": -83.0289,
+      "phone": "614-274-1455",
+      "website": "https://llchc.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "foster_youth", "fqhc"],
+      "source_name": "HRSA Section 330 Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "oh_nonprofit_starhouse_02",
+      "name": "Star House Youth Drop-In Center",
+      "category": "housing",
+      "organization_type": "nonprofit",
+      "description_plain": "24/7 verified youth drop-in center (ages 14-24) providing hot meals, showers, laundry, clothing, and housing navigation with no judgment.",
+      "easy_read_bullets": [
+        "Open 24/7 for youth ages 14 to 24.",
+        "Free food, showers, laundry, and basic supplies.",
+        "Staff help with safe housing and ID papers."
+      ],
+      "address": "1220 Corrugated Way",
+      "address_confidential": false,
+      "city": "Columbus",
+      "state": "OH",
+      "zip_code": "43201",
+      "latitude": 39.9839,
+      "longitude": -82.9908,
+      "phone": "614-826-5868",
+      "website": "https://www.starhouse.us",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "foster_youth", "lgbtq_affirming"],
+      "source_name": "Verified 501(c)(3) Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "oh_hud_coc_shelter_03",
+      "name": "Franklin County Youth & Safety Coordinated Entry",
+      "category": "housing",
+      "organization_type": "federal",
+      "description_plain": "Official HUD Continuum of Care intake line for emergency youth shelter placement and confidential safe housing referrals.",
+      "easy_read_bullets": [
+        "Call first for safe emergency shelter beds.",
+        "Exact shelter address is kept private for safety.",
+        "Free, confidential intake 24 hours a day."
+      ],
+      "address": "Confidential — Call for intake location",
+      "address_confidential": true,
+      "city": "Columbus",
+      "state": "OH",
+      "zip_code": "43215",
+      "latitude": 39.9612,
+      "longitude": -82.9988,
+      "phone": "614-274-7000",
+      "website": "https://www.csb.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "coordinated_entry", "lgbtq_affirming"],
+      "source_name": "HUD CoC Coordinated Entry Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "oh_acl_cil_04",
+      "name": "Center for Disability Empowerment (ACL CIL)",
+      "category": "legal_rights",
+      "organization_type": "nonprofit",
+      "description_plain": "Peer-run Center for Independent Living helping disabled and neurodivergent young adults apply for HCBS Waivers, benefits, and independent housing.",
+      "easy_read_bullets": [
+        "Free help run by people with disabilities.",
+        "Helps with HCBS Waiver home support and independent housing.",
+        "Advocates for ADA accommodations at school or work."
+      ],
+      "address": "510 E North Broadway",
+      "address_confidential": false,
+      "city": "Columbus",
+      "state": "OH",
+      "zip_code": "43214",
+      "latitude": 40.0309,
+      "longitude": -83.0053,
+      "phone": "614-575-8055",
+      "website": "https://www.disabilityempowerment.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["disability", "youth_14_26"],
+      "source_name": "ACL CIL Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "oh_state_bridges_05",
+      "name": "Ohio Bridges & Chafee ETV Independent Living",
+      "category": "legal_rights",
+      "organization_type": "state_agency",
+      "description_plain": "Ohio state program for former foster youth ages 18-21 (plus ETV grants up to 26) covering rent assistance, college/trade costs, and vital records.",
+      "easy_read_bullets": [
+        "Cash and rent support for youth leaving Ohio foster care.",
+        "Chafee / ETV grants for college, books, or trade school.",
+        "Helps enroll in free Medicaid coverage up to age 26."
+      ],
+      "address": "30 E Broad St",
+      "address_confidential": false,
+      "city": "Columbus",
+      "state": "OH",
+      "zip_code": "43215",
+      "latitude": 39.9617,
+      "longitude": -82.9999,
+      "phone": "833-282-7434",
+      "website": "https://bridgestosuccess.jfs.ohio.gov",
+      "free_or_low_cost": true,
+      "no_id_required": false,
+      "no_fixed_address_allowed": true,
+      "tags": ["foster_youth", "youth_14_26"],
+      "source_name": "Ohio JFS Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "oh_fqhc_columbus_01",
+      "target_id": "oh_state_bridges_05",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.55
+    },
+    {
+      "source_id": "oh_nonprofit_starhouse_02",
+      "target_id": "oh_state_bridges_05",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.61
+    }
+  ]
+}

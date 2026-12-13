@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+waybeacon-client/node_modules/
+waybeacon-client/dist/
+waybeacon-client/dev-dist/
+*.log
+
+# Local raw scrapes, caches, and temporary scratch data
+local/
+pipeline/.cache/
+pipeline/raw/
+
+# Original reference artifacts kept outside Git history
+OpenLantern Prompt.docx
+Agentic-guidance-kotor-modding/
+Agentic-guidance-kotor-modding.zip
+waybeacon_b2_7x7_soft.png
+
+# OS
+.DS_Store
+Thumbs.db

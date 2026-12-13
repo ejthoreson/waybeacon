@@ -1,0 +1,155 @@
+{
+  "state": "CA",
+  "last_updated_iso": "2026-12-13T00:00:00Z",
+  "nodes": [
+    {
+      "id": "ca_fqhc_la_01",
+      "name": "Los Angeles LGBT Center Health Services (FQHC)",
+      "category": "medical",
+      "organization_type": "fqhc",
+      "description_plain": "Federally Qualified Health Center offering affirming primary medical care, mental health counseling, and free youth navigation regardless of ability to pay.",
+      "easy_read_bullets": [
+        "Free or low-cost medical and mental health care.",
+        "Welcoming and affirming for LGBTQ+ youth.",
+        "No insurance required; Medi-Cal help on site."
+      ],
+      "address": "1625 N Schrader Blvd",
+      "address_confidential": false,
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90028",
+      "latitude": 34.1003,
+      "longitude": -118.3327,
+      "phone": "323-993-7500",
+      "website": "https://lalgbtcenter.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["lgbtq_affirming", "youth_14_26", "fqhc"],
+      "source_name": "HRSA Section 330 Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ca_nonprofit_youth_02",
+      "name": "My Friend's Place Youth Resource Center",
+      "category": "food",
+      "organization_type": "nonprofit",
+      "description_plain": "Verified resource center for unhoused youth (ages 12-25) providing hot meals, hygiene kits, vital document help, and housing case management.",
+      "easy_read_bullets": [
+        "Free meals, showers, and clothes for youth 12 to 25.",
+        "Help replacing birth certificates and California IDs.",
+        "Connects you to safe transitional housing."
+      ],
+      "address": "5850 Hollywood Blvd",
+      "address_confidential": false,
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90028",
+      "latitude": 34.1017,
+      "longitude": -118.3168,
+      "phone": "323-908-0011",
+      "website": "https://www.myfriendsplace.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "foster_youth", "lgbtq_affirming"],
+      "source_name": "Verified 501(c)(3) Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ca_hud_coc_03",
+      "name": "LA Youth Coordinated Entry System (CES) Confidential Intake",
+      "category": "housing",
+      "organization_type": "federal",
+      "description_plain": "Official Los Angeles Continuum of Care intake hub matching youth ages 16-24 to emergency shelter beds and confidential safe housing.",
+      "easy_read_bullets": [
+        "Call for emergency youth shelter placement.",
+        "Shelter street addresses stay private for your safety.",
+        "Open to youth with no ID or fixed address."
+      ],
+      "address": "Confidential — Call for intake location",
+      "address_confidential": true,
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90028",
+      "latitude": 34.0983,
+      "longitude": -118.3267,
+      "phone": "211",
+      "website": "https://www.lahsa.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "coordinated_entry", "foster_youth"],
+      "source_name": "HUD CoC Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ca_samhsa_mh_04",
+      "name": "Hollywood Mental Health Cooperative (SAMHSA Sliding Scale)",
+      "category": "mental_health",
+      "organization_type": "state_agency",
+      "description_plain": "County behavioral health clinic offering trauma-informed counseling, crisis stabilization, and medication support for youth and young adults.",
+      "easy_read_bullets": [
+        "Free or low-cost mental health care and counseling.",
+        "Walk-in support for panic, trauma, or prescriptions.",
+        "No insurance needed to get started."
+      ],
+      "address": "1224 N Vine St",
+      "address_confidential": false,
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90038",
+      "latitude": 34.0933,
+      "longitude": -118.3266,
+      "phone": "800-854-7771",
+      "website": "https://dmh.lacounty.gov",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "disability"],
+      "source_name": "SAMHSA Locator Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ca_acl_cil_05",
+      "name": "Independent Living Center of Southern California (ACL CIL)",
+      "category": "legal_rights",
+      "organization_type": "nonprofit",
+      "description_plain": "Consumer-run disability center helping disabled and neurodivergent young adults navigate California HCBS waivers, IHSS, and Chafee/ETV transition rights.",
+      "easy_read_bullets": [
+        "Free peer support for disabled and neurodivergent youth.",
+        "Helps apply for HCBS Waiver home-care programs.",
+        "Housing rights and vital document assistance."
+      ],
+      "address": "14402 Haynes St",
+      "address_confidential": false,
+      "city": "Van Nuys",
+      "state": "CA",
+      "zip_code": "91401",
+      "latitude": 34.1897,
+      "longitude": -118.4472,
+      "phone": "818-785-6934",
+      "website": "https://www.ilcsc.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["disability", "foster_youth", "youth_14_26"],
+      "source_name": "ACL CIL Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "ca_fqhc_la_01",
+      "target_id": "ca_nonprofit_youth_02",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.92
+    },
+    {
+      "source_id": "ca_fqhc_la_01",
+      "target_id": "ca_samhsa_mh_04",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.60
+    }
+  ]
+}

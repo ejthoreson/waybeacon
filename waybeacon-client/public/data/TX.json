@@ -1,0 +1,155 @@
+{
+  "state": "TX",
+  "last_updated_iso": "2026-12-13T00:00:00Z",
+  "nodes": [
+    {
+      "id": "tx_fqhc_austin_01",
+      "name": "CommUnityCare Health Centers — East Austin (FQHC)",
+      "category": "medical",
+      "organization_type": "fqhc",
+      "description_plain": "Federally Qualified Health Center providing primary care, dental, behavioral health, and sliding-scale prescriptions with no insurance required.",
+      "easy_read_bullets": [
+        "Free or low-cost doctor visits and medicine.",
+        "No health insurance or fixed address needed.",
+        "Walk-in support for youth and young adults."
+      ],
+      "address": "211 Comal St",
+      "address_confidential": false,
+      "city": "Austin",
+      "state": "TX",
+      "zip_code": "78702",
+      "latitude": 30.2591,
+      "longitude": -97.7279,
+      "phone": "512-978-9015",
+      "website": "https://communitycaretx.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "fqhc", "foster_youth"],
+      "source_name": "HRSA Section 330 Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tx_nonprofit_lifeworks_02",
+      "name": "LifeWorks Austin Youth Resource & Housing Center",
+      "category": "housing",
+      "organization_type": "nonprofit",
+      "description_plain": "Established 501(c)(3) serving youth aging out of foster care and unhoused youth with safe housing navigation, counseling, and GED/job coaching.",
+      "easy_read_bullets": [
+        "Built for foster youth and unhoused teens/young adults.",
+        "Free counseling, housing help, and job support.",
+        "Helps get your ID and Texas Chafee / ETV benefits."
+      ],
+      "address": "835 N Pleasant Valley Rd",
+      "address_confidential": false,
+      "city": "Austin",
+      "state": "TX",
+      "zip_code": "78702",
+      "latitude": 30.2649,
+      "longitude": -97.7107,
+      "phone": "512-735-2400",
+      "website": "https://www.lifeworksaustin.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["foster_youth", "youth_14_26", "lgbtq_affirming"],
+      "source_name": "Verified 501(c)(3) Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tx_hud_coc_03",
+      "name": "Austin/Travis County Youth Coordinated Entry (Confidential)",
+      "category": "housing",
+      "organization_type": "federal",
+      "description_plain": "Official HUD Continuum of Care youth shelter intake line; confidential safe-shelter locations are provided directly by intake staff.",
+      "easy_read_bullets": [
+        "Call for confidential emergency youth shelter beds.",
+        "Street address is hidden for resident safety.",
+        "Free intake even without an ID."
+      ],
+      "address": "Confidential — Call for intake location",
+      "address_confidential": true,
+      "city": "Austin",
+      "state": "TX",
+      "zip_code": "78702",
+      "latitude": 30.2638,
+      "longitude": -97.7210,
+      "phone": "512-972-5055",
+      "website": "https://www.austinecho.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "coordinated_entry", "lgbtq_affirming"],
+      "source_name": "HUD CoC Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tx_samhsa_mh_04",
+      "name": "Integral Care Youth Crisis & Behavioral Health (SAMHSA)",
+      "category": "mental_health",
+      "organization_type": "state_agency",
+      "description_plain": "24/7 sliding-scale mental health and neurodivergent/IDD support center with free crisis helpline and youth transition clinics.",
+      "easy_read_bullets": [
+        "Free 24/7 mental health crisis support.",
+        "Low-cost therapy and medication help.",
+        "Supports autistic and disabled young adults."
+      ],
+      "address": "1430 Collier St",
+      "address_confidential": false,
+      "city": "Austin",
+      "state": "TX",
+      "zip_code": "78704",
+      "latitude": 30.2493,
+      "longitude": -97.7689,
+      "phone": "512-472-4357",
+      "website": "https://integralcare.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["youth_14_26", "disability"],
+      "source_name": "SAMHSA Locator Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tx_acl_cil_05",
+      "name": "ARCIL Austin Center for Independent Living (ACL CIL)",
+      "category": "legal_rights",
+      "organization_type": "nonprofit",
+      "description_plain": "Disability-led independent living center assisting young adults with Texas HCBS Waivers, Medicaid transition, housing rights, and life skills.",
+      "easy_read_bullets": [
+        "Free help for youth with physical or developmental disabilities.",
+        "Explains Texas HCBS Waivers in plain English.",
+        "Peer coaching for living on your own."
+      ],
+      "address": "825 E Rundberg Ln",
+      "address_confidential": false,
+      "city": "Austin",
+      "state": "TX",
+      "zip_code": "78753",
+      "latitude": 30.3627,
+      "longitude": -97.6949,
+      "phone": "512-832-6349",
+      "website": "https://www.arcilinc.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": ["disability", "youth_14_26"],
+      "source_name": "ACL CIL Mock Seed",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "tx_fqhc_austin_01",
+      "target_id": "tx_nonprofit_lifeworks_02",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.10
+    },
+    {
+      "source_id": "tx_fqhc_austin_01",
+      "target_id": "tx_samhsa_mh_04",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 2.54
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "generated_iso": "2026-12-13T00:00:00Z",
+  "states": [
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "center_lat": 39.9612,
+      "center_lng": -82.9988,
+      "resource_count": 5,
+      "has_shard": true
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "center_lat": 34.0522,
+      "center_lng": -118.2437,
+      "resource_count": 5,
+      "has_shard": true
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "center_lat": 30.2672,
+      "center_lng": -97.7431,
+      "resource_count": 5,
+      "has_shard": true
+    }
+  ]
+}
