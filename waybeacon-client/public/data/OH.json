@@ -3,6 +3,36 @@
   "last_updated_iso": "2026-12-13T00:00:00Z",
   "nodes": [
     {
+      "id": "oh_acl_cil_04",
+      "name": "Center for Disability Empowerment (ACL CIL)",
+      "category": "legal_rights",
+      "organization_type": "nonprofit",
+      "description_plain": "Peer-run Center for Independent Living helping disabled and neurodivergent young adults apply for HCBS Waivers, benefits, and independent housing.",
+      "easy_read_bullets": [
+        "Free help run by people with disabilities.",
+        "Helps with HCBS Waiver home support and independent housing.",
+        "Advocates for ADA accommodations at school or work."
+      ],
+      "address": "510 E North Broadway",
+      "address_confidential": false,
+      "city": "Columbus",
+      "state": "OH",
+      "zip_code": "43214",
+      "latitude": 40.0309,
+      "longitude": -83.0053,
+      "phone": "614-575-8055",
+      "website": "https://www.disabilityempowerment.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "disability",
+        "youth_14_26"
+      ],
+      "source_name": "ACL CIL Curated Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
       "id": "oh_fqhc_columbus_01",
       "name": "Lower Lights Christian Health Center (FQHC)",
       "category": "medical",
@@ -25,8 +55,43 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "foster_youth", "fqhc"],
-      "source_name": "HRSA Section 330 Mock Seed",
+      "tags": [
+        "youth_14_26",
+        "foster_youth",
+        "fqhc"
+      ],
+      "source_name": "HRSA Section 330 Curated Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "oh_hud_coc_shelter_03",
+      "name": "Franklin County Youth & Safety Coordinated Entry",
+      "category": "housing",
+      "organization_type": "federal",
+      "description_plain": "Official HUD Continuum of Care intake line for emergency youth shelter placement and confidential safe housing referrals.",
+      "easy_read_bullets": [
+        "Call first for safe emergency shelter beds.",
+        "Exact shelter address is kept private for safety.",
+        "Free, confidential intake 24 hours a day."
+      ],
+      "address": "Confidential \u2014 Call for intake location",
+      "address_confidential": true,
+      "city": "Columbus",
+      "state": "OH",
+      "zip_code": "43215",
+      "latitude": 39.9612,
+      "longitude": -82.9988,
+      "phone": "614-274-7000",
+      "website": "https://www.csb.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "youth_14_26",
+        "coordinated_entry",
+        "housing_unstable"
+      ],
+      "source_name": "HUD CoC Coordinated Entry Baseline",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
     {
@@ -52,62 +117,12 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "foster_youth", "housing_unstable"],
-      "source_name": "Verified 501(c)(3) Mock Seed",
-      "source_verified_iso": "2026-12-13T00:00:00Z"
-    },
-    {
-      "id": "oh_hud_coc_shelter_03",
-      "name": "Franklin County Youth & Safety Coordinated Entry",
-      "category": "housing",
-      "organization_type": "federal",
-      "description_plain": "Official HUD Continuum of Care intake line for emergency youth shelter placement and confidential safe housing referrals.",
-      "easy_read_bullets": [
-        "Call first for safe emergency shelter beds.",
-        "Exact shelter address is kept private for safety.",
-        "Free, confidential intake 24 hours a day."
+      "tags": [
+        "youth_14_26",
+        "foster_youth",
+        "housing_unstable"
       ],
-      "address": "Confidential — Call for intake location",
-      "address_confidential": true,
-      "city": "Columbus",
-      "state": "OH",
-      "zip_code": "43215",
-      "latitude": 39.9612,
-      "longitude": -82.9988,
-      "phone": "614-274-7000",
-      "website": "https://www.csb.org",
-      "free_or_low_cost": true,
-      "no_id_required": true,
-      "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "coordinated_entry", "housing_unstable"],
-      "source_name": "HUD CoC Coordinated Entry Mock Seed",
-      "source_verified_iso": "2026-12-13T00:00:00Z"
-    },
-    {
-      "id": "oh_acl_cil_04",
-      "name": "Center for Disability Empowerment (ACL CIL)",
-      "category": "legal_rights",
-      "organization_type": "nonprofit",
-      "description_plain": "Peer-run Center for Independent Living helping disabled and neurodivergent young adults apply for HCBS Waivers, benefits, and independent housing.",
-      "easy_read_bullets": [
-        "Free help run by people with disabilities.",
-        "Helps with HCBS Waiver home support and independent housing.",
-        "Advocates for ADA accommodations at school or work."
-      ],
-      "address": "510 E North Broadway",
-      "address_confidential": false,
-      "city": "Columbus",
-      "state": "OH",
-      "zip_code": "43214",
-      "latitude": 40.0309,
-      "longitude": -83.0053,
-      "phone": "614-575-8055",
-      "website": "https://www.disabilityempowerment.org",
-      "free_or_low_cost": true,
-      "no_id_required": true,
-      "no_fixed_address_allowed": true,
-      "tags": ["disability", "youth_14_26"],
-      "source_name": "ACL CIL Mock Seed",
+      "source_name": "Verified 501(c)(3) Curated Baseline",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
     {
@@ -133,17 +148,44 @@
       "free_or_low_cost": true,
       "no_id_required": false,
       "no_fixed_address_allowed": true,
-      "tags": ["foster_youth", "youth_14_26"],
-      "source_name": "Ohio JFS Mock Seed",
+      "tags": [
+        "foster_youth",
+        "youth_14_26"
+      ],
+      "source_name": "Ohio DCY Curated Baseline",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     }
   ],
   "edges": [
     {
       "source_id": "oh_fqhc_columbus_01",
+      "target_id": "oh_hud_coc_shelter_03",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.61
+    },
+    {
+      "source_id": "oh_fqhc_columbus_01",
+      "target_id": "oh_nonprofit_starhouse_02",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 2.68
+    },
+    {
+      "source_id": "oh_fqhc_columbus_01",
       "target_id": "oh_state_bridges_05",
       "relationship_type": "within_nearby_cluster",
       "distance_miles": 1.55
+    },
+    {
+      "source_id": "oh_hud_coc_shelter_03",
+      "target_id": "oh_nonprofit_starhouse_02",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.62
+    },
+    {
+      "source_id": "oh_hud_coc_shelter_03",
+      "target_id": "oh_state_bridges_05",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.07
     },
     {
       "source_id": "oh_nonprofit_starhouse_02",

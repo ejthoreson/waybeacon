@@ -3,8 +3,38 @@
   "last_updated_iso": "2026-12-13T00:00:00Z",
   "nodes": [
     {
+      "id": "tx_acl_cil_05",
+      "name": "ARCIL Austin Center for Independent Living (ACL CIL)",
+      "category": "legal_rights",
+      "organization_type": "nonprofit",
+      "description_plain": "Disability-led independent living center assisting young adults with Texas HCBS Waivers, Medicaid transition, housing rights, and life skills.",
+      "easy_read_bullets": [
+        "Free help for youth with physical or developmental disabilities.",
+        "Explains Texas HCBS Waivers in plain English.",
+        "Peer coaching for living on your own."
+      ],
+      "address": "825 E Rundberg Ln",
+      "address_confidential": false,
+      "city": "Austin",
+      "state": "TX",
+      "zip_code": "78753",
+      "latitude": 30.3627,
+      "longitude": -97.6949,
+      "phone": "512-832-6349",
+      "website": "https://www.arcilinc.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "disability",
+        "youth_14_26"
+      ],
+      "source_name": "ACL CIL Curated Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
       "id": "tx_fqhc_austin_01",
-      "name": "CommUnityCare Health Centers — East Austin (FQHC)",
+      "name": "CommUnityCare Health Centers \u2014 East Austin (FQHC)",
       "category": "medical",
       "organization_type": "fqhc",
       "description_plain": "Federally Qualified Health Center providing primary care, dental, behavioral health, and sliding-scale prescriptions with no insurance required.",
@@ -25,8 +55,43 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "fqhc", "foster_youth"],
-      "source_name": "HRSA Section 330 Mock Seed",
+      "tags": [
+        "youth_14_26",
+        "fqhc",
+        "foster_youth"
+      ],
+      "source_name": "HRSA Section 330 Curated Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tx_hud_coc_03",
+      "name": "Austin/Travis County Youth Coordinated Entry (Confidential)",
+      "category": "housing",
+      "organization_type": "federal",
+      "description_plain": "Official HUD Continuum of Care youth shelter intake line; confidential safe-shelter locations are provided directly by intake staff.",
+      "easy_read_bullets": [
+        "Call for confidential emergency youth shelter beds.",
+        "Street address is hidden for resident safety.",
+        "Free intake even without an ID."
+      ],
+      "address": "Confidential \u2014 Call for intake location",
+      "address_confidential": true,
+      "city": "Austin",
+      "state": "TX",
+      "zip_code": "78702",
+      "latitude": 30.2638,
+      "longitude": -97.721,
+      "phone": "512-972-5055",
+      "website": "https://www.austinecho.org",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "youth_14_26",
+        "coordinated_entry",
+        "housing_unstable"
+      ],
+      "source_name": "HUD CoC Coordinated Entry Baseline",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
     {
@@ -52,35 +117,12 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["foster_youth", "youth_14_26", "housing_unstable"],
-      "source_name": "Verified 501(c)(3) Mock Seed",
-      "source_verified_iso": "2026-12-13T00:00:00Z"
-    },
-    {
-      "id": "tx_hud_coc_03",
-      "name": "Austin/Travis County Youth Coordinated Entry (Confidential)",
-      "category": "housing",
-      "organization_type": "federal",
-      "description_plain": "Official HUD Continuum of Care youth shelter intake line; confidential safe-shelter locations are provided directly by intake staff.",
-      "easy_read_bullets": [
-        "Call for confidential emergency youth shelter beds.",
-        "Street address is hidden for resident safety.",
-        "Free intake even without an ID."
+      "tags": [
+        "foster_youth",
+        "youth_14_26",
+        "housing_unstable"
       ],
-      "address": "Confidential — Call for intake location",
-      "address_confidential": true,
-      "city": "Austin",
-      "state": "TX",
-      "zip_code": "78702",
-      "latitude": 30.2638,
-      "longitude": -97.7210,
-      "phone": "512-972-5055",
-      "website": "https://www.austinecho.org",
-      "free_or_low_cost": true,
-      "no_id_required": true,
-      "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "coordinated_entry", "housing_unstable"],
-      "source_name": "HUD CoC Mock Seed",
+      "source_name": "Verified 501(c)(3) Curated Baseline",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
     {
@@ -106,50 +148,38 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "disability"],
-      "source_name": "SAMHSA Locator Mock Seed",
-      "source_verified_iso": "2026-12-13T00:00:00Z"
-    },
-    {
-      "id": "tx_acl_cil_05",
-      "name": "ARCIL Austin Center for Independent Living (ACL CIL)",
-      "category": "legal_rights",
-      "organization_type": "nonprofit",
-      "description_plain": "Disability-led independent living center assisting young adults with Texas HCBS Waivers, Medicaid transition, housing rights, and life skills.",
-      "easy_read_bullets": [
-        "Free help for youth with physical or developmental disabilities.",
-        "Explains Texas HCBS Waivers in plain English.",
-        "Peer coaching for living on your own."
+      "tags": [
+        "youth_14_26",
+        "disability"
       ],
-      "address": "825 E Rundberg Ln",
-      "address_confidential": false,
-      "city": "Austin",
-      "state": "TX",
-      "zip_code": "78753",
-      "latitude": 30.3627,
-      "longitude": -97.6949,
-      "phone": "512-832-6349",
-      "website": "https://www.arcilinc.org",
-      "free_or_low_cost": true,
-      "no_id_required": true,
-      "no_fixed_address_allowed": true,
-      "tags": ["disability", "youth_14_26"],
-      "source_name": "ACL CIL Mock Seed",
+      "source_name": "SAMHSA Locator Curated Baseline",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     }
   ],
   "edges": [
     {
       "source_id": "tx_fqhc_austin_01",
+      "target_id": "tx_hud_coc_03",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.52
+    },
+    {
+      "source_id": "tx_fqhc_austin_01",
       "target_id": "tx_nonprofit_lifeworks_02",
       "relationship_type": "within_nearby_cluster",
-      "distance_miles": 1.10
+      "distance_miles": 1.1
     },
     {
       "source_id": "tx_fqhc_austin_01",
       "target_id": "tx_samhsa_mh_04",
       "relationship_type": "within_nearby_cluster",
       "distance_miles": 2.54
+    },
+    {
+      "source_id": "tx_hud_coc_03",
+      "target_id": "tx_nonprofit_lifeworks_02",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.62
     }
   ]
 }

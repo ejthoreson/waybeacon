@@ -20,7 +20,7 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 - [x] (2026-12-13) M1: Frontend core scaffolded and verified in `waybeacon-client/` (Warm Daylight + Calm Mode, AccessibilityBar, QuickExit, CrisisBanner, 3-step TriageWizard, ResourceGraphView + 3 mock shards, TransitionPacket + PrintView; 5/5 Vitest tests, 0 warnings); owner-accepted and committed on `implementing-m1` (`plans/archive/01-m1-frontend-core.md`).
 - [x] (2026-12-13) M2: Offline PWA configured (`vite-plugin-pwa` Workbox `GenerateSW`, 37 precached entries / 536.58 KiB, self-hosted `@fontsource` fonts with zero external CDN requests, `OfflineBadge`, `capacitor.config.ts`, 0 `axe-core` WCAG violations, `vite preview` verified); owner-accepted and committed on `implementing-m2` (`plans/archive/02-m2-offline-pwa.md`).
 - [x] (2026-12-13) M3: Read-only audit of HRSA, SAMHSA, HUD CoC/YHDP, and ACL/ILRU access contracts completed and documented in `docs/DATA-PIPELINE.md`; UI sleek calm-tech redesign, scope cleanup, immediate 1-tap crisis panel, and `tools/check_urls.py` (19/19 HTTP 200) completed and committed on `investigating-m3` (`plans/archive/03-m3-federal-data-audit.md`).
-- [ ] M4: Python data pipeline (`pipeline/`): Pydantic schemas, polite rate-limited collectors, `pipeline/build_graph.py` compiling all 51 state shards + `states_index.json` + ArangoDB JSONL exports, and `pytest` data-safety verification.
+- [x] (2026-12-13) M4: Python data pipeline (`pipeline/` in `.venv`) implemented with Pydantic v2 schemas (confidential-address guard), polite federal collectors, KD-Tree/Haversine 3-mile `build_graph.py` compiling all 51 state shards (255 nodes, 496 edges) + `states_index.json` + ArangoDB JSONL exports; 23/23 live URLs HTTP 200, Workbox 85 precache entries (942.17 KiB), `pytest`/`ruff`/`mypy`/frontend/WCAG all green; owner-accepted and committed on `implementing-m4` (`plans/archive/04-m4-data-pipeline.md`).
 - [ ] M5: Weekly CI/CD automation (`.github/workflows/update_data.yml`) and end-to-end verification (offline disconnect, Quick Exit storage wipe, schema integrity).
 - [ ] M6: Owner-authorized deployment to $0/month static hosting (Cloudflare Pages / Vercel) and optional Capacitor mobile wrap.
 
@@ -41,11 +41,11 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 
 ## Outcomes & Retrospective
 
-M1–M3 are accepted and committed (`plans/archive/01-m1-frontend-core.md`, `plans/archive/02-m2-offline-pwa.md`, `plans/archive/03-m3-federal-data-audit.md`). M4 (Python data pipeline & 51-shard spatial graph compiler) is active in `plans/04-m4-data-pipeline.md`.
+M1–M4 are accepted and committed (`plans/archive/01-m1-frontend-core.md` through `plans/archive/04-m4-data-pipeline.md`). All 51 US state/DC offline shards and the sleek calm-tech WayBeacon PWA are complete and verified.
 
-Current work mode: implementation (M4 only, on branch `implementing-m4`, owner-authorized 2026-12-13).
+Current work mode: documentation edit only (awaiting owner go-ahead for M5).
 
-Next action: Build `pipeline/` in `.venv`, compile all 51 state shards + `states_index.json` + ArangoDB JSONL exports, verify with `pytest`/`ruff`/`mypy`/`check_urls.py`/frontend build, and stop for owner M4 sign-off.
+Next action: Owner decides whether to authorize **M5** (weekly `.github/workflows/update_data.yml` CI/CD automation + security headers + end-to-end verification), ideally in a fresh chat or after `/compact`.
 
 ## Plan of work and concrete steps
 
@@ -73,7 +73,7 @@ All work stays local until the owner approves initializing Git, committing, or d
 
 - Brand assets: `assets/brand/waybeacon-logo.svg`, `assets/brand/waybeacon-logo.png`.
 - Domain docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-UX.md`, `docs/DATA-PIPELINE.md`, `docs/QUALITY.md`, `docs/REFERENCES.md`, `docs/LOG.md`.
-- Active working plan: `plans/04-m4-data-pipeline.md`.
+- Active working plan: none (M1–M4 archived in `plans/archive/`; M5 awaits owner go-ahead).
 - Repo checks: `tools/check_repo.py`, `tests/test_repo.py`.
 
 ## Interfaces and dependencies
@@ -82,4 +82,4 @@ Linux workspace with Python 3.14.4 (`.venv` for pipeline/dev tools), Node v22.23
 
 ## Revision notes
 
-- 2026-12-13: M3 accepted and committed on `investigating-m3` (with UI polish, scope cleanup, immediate crisis panel, and live URL checker); plan 03 archived and M4 (`plans/04-m4-data-pipeline.md`) started on `implementing-m4`.
+- 2026-12-13: M4 accepted and committed on `implementing-m4` (`plans/archive/04-m4-data-pipeline.md`); awaiting owner go-ahead for M5.

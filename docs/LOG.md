@@ -67,3 +67,12 @@ This log only indexes work sessions and points to evidence; execution state live
   - Ran `python3 tools/check_urls.py` live: caught 2 HTTP 404s (`bridgestosuccess.jfs.ohio.gov` → replaced with `https://childrenandyouth.ohio.gov`; `211.org/search?...` → replaced with `https://www.211.org/get-help/housing-expenses`).
 - Evidence and results: Re-verified 19/19 URLs live (HTTP 200), frontend checks (`typecheck`, `lint`, 8/8 Vitest + `axe-core`, `build`), `python3 tools/check_repo.py`, and 9/9 Python tests.
 - Approval state / next step: Ready for owner review, commit approval, and M4 go-ahead.
+
+## 2026-12-13 — M4 Python data pipeline & 51-shard compiler implemented (accepted & committed)
+- Date / plan and milestone / work mode: 2026-12-13 / `plans/archive/04-m4-data-pipeline.md` (M4 S1–S4) / implementation → closed.
+- Actions:
+  - Created `.venv` with `pipeline/requirements.txt` and `requirements-dev.txt`.
+  - Built `pipeline/schemas.py` (Pydantic v2 + confidential shelter street-number guard), `pipeline/fixtures/state_coordinates.json` (51 jurisdictions), `pipeline/fixtures/base_programs.json`, polite `pipeline/collectors/` (SAMHSA, HRSA, HUD CoC, ACL/ILRU), `pipeline/build_graph.py` (`scipy.spatial.KDTree` + Haversine 3.0-mile edges), and `pipeline/tests/test_pipeline.py`.
+  - Compiled all 51 state shards locally into `waybeacon-client/public/data/`, rebuilt `states_index.json`, and exported `pipeline/exports/arango_{nodes,edges}.jsonl`.
+- Evidence and results: `build_graph.py` compiled 51 shards (255 nodes, 496 proximity edges); `pytest` 4/4 passed; `ruff` & `mypy` clean across 17 files; `tools/check_urls.py` 23/23 HTTP 200 live; frontend `typecheck`/`lint`/8/8 `vitest` + `axe-core`/`build` (85 Workbox precache entries, 942.17 KiB) passed; `tools/check_repo.py` and 9/9 `unittest` passed.
+- Approval state / next step: M4 committed on `implementing-m4` and archived; awaiting owner go-ahead for M5.

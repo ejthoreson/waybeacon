@@ -36,21 +36,6 @@ PLANNED_PATHS = {
     "waybeacon-client/dist/",
     "waybeacon-client/dist/sw.js",
     "waybeacon-client/dist/manifest.webmanifest",
-    "pipeline/",
-    "pipeline/build_graph.py",
-    "pipeline/collectors/",
-    "pipeline/collectors/acl_centers_independent_living.py",
-    "pipeline/collectors/fqhc_hrsa.py",
-    "pipeline/collectors/hud_youth_housing.py",
-    "pipeline/collectors/samhsa_treatment.py",
-    "pipeline/exports/arango_edges.jsonl",
-    "pipeline/exports/arango_nodes.jsonl",
-    "pipeline/fixtures/base_programs.json",
-    "pipeline/fixtures/state_coordinates.json",
-    "pipeline/requirements.txt",
-    "pipeline/schemas.py",
-    "pipeline/tests",
-    "pipeline/tests/test_pipeline.py",
     ".github/",
     ".github/workflows/update_data.yml",
 }
@@ -116,13 +101,16 @@ def forbidden_path(name: str) -> bool:
         "waybeacon_b2_7x7_soft.png",
     }:
         return True
-    if parts and parts[0] in {"local", "node_modules", ".venv", "Agentic-guidance-kotor-modding"}:
+    if parts and parts[0] in {
+        "local",
+        "node_modules",
+        ".venv",
+        "Agentic-guidance-kotor-modding",
+    }:
         return True
     if "node_modules" in parts or "__pycache__" in parts:
         return True
-    if norm.startswith(("pipeline/.cache/", "pipeline/raw/")):
-        return True
-    return False
+    return bool(norm.startswith(("pipeline/.cache/", "pipeline/raw/")))
 
 
 def check_claude_md(root: Path) -> list[str]:
@@ -149,7 +137,9 @@ def check_plans(root: Path) -> list[str]:
         text = md_file.read_text(encoding="utf-8")
         for heading in REQUIRED_PLAN_HEADINGS:
             if not re.search(rf"^{re.escape(heading)}\s*$", text, re.MULTILINE):
-                errors.append(f"plans/{md_file.name}: missing required heading '{heading}'.")
+                errors.append(
+                    f"plans/{md_file.name}: missing required heading '{heading}'."
+                )
 
         outcomes_match = re.search(
             r"^## Outcomes & Retrospective\s*$(.*?)(?=^## |\Z)",
@@ -189,7 +179,9 @@ def check_markdown_paths(root: Path) -> list[str]:
     for md_file in _iter_project_markdown(root):
         rel_md = md_file.relative_to(root).as_posix()
         in_fence = False
-        for lineno, line in enumerate(md_file.read_text(encoding="utf-8").splitlines(), start=1):
+        for lineno, line in enumerate(
+            md_file.read_text(encoding="utf-8").splitlines(), start=1
+        ):
             stripped = line.lstrip()
             if stripped.startswith("```"):
                 in_fence = not in_fence

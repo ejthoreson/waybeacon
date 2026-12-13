@@ -34,7 +34,7 @@ M3 accepted by owner on 2026-12-13 and committed on `investigating-m3` alongside
 
 Current work mode: closed
 
-Next action: none; M4 continues in `plans/04-m4-data-pipeline.md` and `plans/MASTER_PLAN.md`.
+Next action: none; M4 continues in `plans/archive/04-m4-data-pipeline.md` and `plans/MASTER_PLAN.md`.
 
 ## Plan of work and concrete steps
 

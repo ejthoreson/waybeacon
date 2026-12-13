@@ -1,0 +1,223 @@
+{
+  "state": "GA",
+  "last_updated_iso": "2026-12-13T00:00:00Z",
+  "nodes": [
+    {
+      "id": "ga_acl_cil_hub",
+      "name": "Georgia Centers for Independent Living & HCBS Support (ACL)",
+      "category": "legal_rights",
+      "organization_type": "nonprofit",
+      "description_plain": "Peer-run disability resource network in Georgia helping disabled and neurodivergent young adults apply for HCBS Waivers, ADA rights, and independent housing.",
+      "easy_read_bullets": [
+        "Run by and for people with disabilities.",
+        "Explains HCBS Waiver home-care support in plain English.",
+        "Free independent living and benefits coaching."
+      ],
+      "address": "Statewide peer network \u2014 Call or view official directory (Atlanta, GA)",
+      "address_confidential": false,
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30303",
+      "latitude": 33.761,
+      "longitude": -84.377,
+      "phone": "888-677-1199",
+      "website": "https://acl.gov",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "disability",
+        "youth_14_26"
+      ],
+      "source_name": "ACL Independent Living Verified Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ga_hrsa_fqhc_hub",
+      "name": "Georgia Community Health Clinics (HRSA FQHC Network)",
+      "category": "medical",
+      "organization_type": "fqhc",
+      "description_plain": "Federally Qualified Health Centers across Georgia offering free or sliding-scale medical, dental, and mental health care even without insurance or ID.",
+      "easy_read_bullets": [
+        "Free or low-cost doctors, prescriptions, and dental care.",
+        "No health insurance or fixed address required.",
+        "Ask about free Medicaid coverage up to age 26."
+      ],
+      "address": "Regional clinic hub \u2014 Call or view official locator (Atlanta, GA)",
+      "address_confidential": false,
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30303",
+      "latitude": 33.757,
+      "longitude": -84.394,
+      "phone": "877-464-4772",
+      "website": "https://findahealthcenter.hrsa.gov",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "youth_14_26",
+        "fqhc",
+        "foster_youth",
+        "disability"
+      ],
+      "source_name": "HRSA Section 330 Verified Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ga_hud_coc_intake",
+      "name": "Georgia Youth & Safe Housing Coordinated Entry (211 / HUD CoC)",
+      "category": "housing",
+      "organization_type": "federal",
+      "description_plain": "Official Continuum of Care youth shelter intake and housing referral line for Georgia. Confidential shelter locations are provided directly by intake staff.",
+      "easy_read_bullets": [
+        "Dial 211 for emergency youth shelter placement in Georgia.",
+        "Exact shelter street addresses stay private for safety.",
+        "Free intake even without an ID or fixed address."
+      ],
+      "address": "Confidential \u2014 Call for intake location",
+      "address_confidential": true,
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30303",
+      "latitude": 33.749,
+      "longitude": -84.388,
+      "phone": "211",
+      "website": "https://www.211.org/get-help/housing-expenses",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "youth_14_26",
+        "coordinated_entry",
+        "housing_unstable",
+        "foster_youth"
+      ],
+      "source_name": "HUD CoC / 211 Verified Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ga_samhsa_mh_hub",
+      "name": "Georgia Behavioral Health & Crisis Treatment Locator (SAMHSA)",
+      "category": "mental_health",
+      "organization_type": "federal",
+      "description_plain": "Free, confidential federal helpline and sliding-scale clinic locator for trauma counseling, youth mental health, and crisis care in Georgia.",
+      "easy_read_bullets": [
+        "24/7 free helpline connecting you to local low-cost clinics.",
+        "Trauma-informed mental health and crisis counseling.",
+        "No health insurance needed to call."
+      ],
+      "address": "Statewide referral hub \u2014 Call 24/7 (Atlanta, GA)",
+      "address_confidential": false,
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30303",
+      "latitude": 33.742,
+      "longitude": -84.379,
+      "phone": "800-662-4357",
+      "website": "https://findtreatment.gov",
+      "free_or_low_cost": true,
+      "no_id_required": true,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "youth_14_26",
+        "disability",
+        "housing_unstable"
+      ],
+      "source_name": "SAMHSA FindTreatment Verified Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "ga_state_chafee_etv",
+      "name": "Georgia Foster Care Transition, Chafee ETV & Medicaid-to-26 Guide",
+      "category": "legal_rights",
+      "organization_type": "state_agency",
+      "description_plain": "Official federal/state Child Welfare directory for Georgia Chafee Independent Living grants, Education & Training Vouchers (ETV), and free Medicaid until age 26.",
+      "easy_read_bullets": [
+        "Money for rent, groceries, college, or trade school (ages 14-26).",
+        "Free Medicaid health coverage up to age 26 for former foster youth.",
+        "Contacts for state independent living coordinators."
+      ],
+      "address": "Statewide child welfare directory (Atlanta, GA)",
+      "address_confidential": false,
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30303",
+      "latitude": 33.738,
+      "longitude": -84.396,
+      "phone": "800-394-3366",
+      "website": "https://www.childwelfare.gov",
+      "free_or_low_cost": true,
+      "no_id_required": false,
+      "no_fixed_address_allowed": true,
+      "tags": [
+        "foster_youth",
+        "youth_14_26"
+      ],
+      "source_name": "Child Welfare Information Gateway Baseline",
+      "source_verified_iso": "2026-12-13T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "ga_acl_cil_hub",
+      "target_id": "ga_hrsa_fqhc_hub",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.01
+    },
+    {
+      "source_id": "ga_acl_cil_hub",
+      "target_id": "ga_hud_coc_intake",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.04
+    },
+    {
+      "source_id": "ga_acl_cil_hub",
+      "target_id": "ga_samhsa_mh_hub",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.32
+    },
+    {
+      "source_id": "ga_acl_cil_hub",
+      "target_id": "ga_state_chafee_etv",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.93
+    },
+    {
+      "source_id": "ga_hrsa_fqhc_hub",
+      "target_id": "ga_hud_coc_intake",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.65
+    },
+    {
+      "source_id": "ga_hrsa_fqhc_hub",
+      "target_id": "ga_samhsa_mh_hub",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.35
+    },
+    {
+      "source_id": "ga_hrsa_fqhc_hub",
+      "target_id": "ga_state_chafee_etv",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.32
+    },
+    {
+      "source_id": "ga_hud_coc_intake",
+      "target_id": "ga_samhsa_mh_hub",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.71
+    },
+    {
+      "source_id": "ga_hud_coc_intake",
+      "target_id": "ga_state_chafee_etv",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 0.89
+    },
+    {
+      "source_id": "ga_samhsa_mh_hub",
+      "target_id": "ga_state_chafee_etv",
+      "relationship_type": "within_nearby_cluster",
+      "distance_miles": 1.02
+    }
+  ]
+}

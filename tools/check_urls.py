@@ -33,7 +33,9 @@ class UrlResult:
 
     @property
     def ok(self) -> bool:
-        return self.error is None and self.status is not None and 200 <= self.status < 400
+        return (
+            self.error is None and self.status is not None and 200 <= self.status < 400
+        )
 
 
 def collect_urls(root: Path) -> dict[str, list[str]]:
@@ -75,7 +77,10 @@ def collect_urls(root: Path) -> dict[str, list[str]]:
 
 
 def check_url(url: str, sources: list[str], timeout: float = 10.0) -> UrlResult:
-    headers = {"User-Agent": USER_AGENT, "Accept": "text/html,application/json;q=0.9,*/*;q=0.8"}
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
+    }
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, headers=headers, method=method)
         try:
@@ -108,11 +113,15 @@ def check_url(url: str, sources: list[str], timeout: float = 10.0) -> UrlResult:
                 final_url=None,
                 error=str(exc),
             )
-    return UrlResult(url=url, sources=sources, status=None, final_url=None, error="Unknown failure")
+    return UrlResult(
+        url=url, sources=sources, status=None, final_url=None, error="Unknown failure"
+    )
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify external HTTPS URLs in WayBeacon.")
+    parser = argparse.ArgumentParser(
+        description="Verify external HTTPS URLs in WayBeacon."
+    )
     parser.add_argument(
         "--allow-bot-403",
         action="store_true",

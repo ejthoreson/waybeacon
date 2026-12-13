@@ -2,28 +2,463 @@
   "generated_iso": "2026-12-13T00:00:00Z",
   "states": [
     {
+      "code": "AL",
+      "name": "Alabama",
+      "center_lat": 33.5186,
+      "center_lng": -86.8104,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8068
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "center_lat": 61.2181,
+      "center_lng": -149.9003,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8053
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "center_lat": 33.4484,
+      "center_lng": -112.074,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8040
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "center_lat": 34.7465,
+      "center_lng": -92.2896,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8085
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "center_lat": 34.0983,
+      "center_lng": -118.3267,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 6996
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "center_lat": 39.7392,
+      "center_lng": -104.9903,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8048
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "center_lat": 41.7658,
+      "center_lng": -72.6734,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8093
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "center_lat": 39.7391,
+      "center_lng": -75.5398,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8079
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "center_lat": 38.9072,
+      "center_lng": -77.0369,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8211
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "center_lat": 28.5383,
+      "center_lng": -81.3792,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8040
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "center_lat": 33.749,
+      "center_lng": -84.388,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8031
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "center_lat": 21.3069,
+      "center_lng": -157.8583,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8044
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "center_lat": 43.615,
+      "center_lng": -116.2023,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8000
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "center_lat": 41.8781,
+      "center_lng": -87.6298,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8051
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "center_lat": 39.7684,
+      "center_lng": -86.1581,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8086
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "center_lat": 41.5868,
+      "center_lng": -93.625,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8030
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "center_lat": 37.6872,
+      "center_lng": -97.3301,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8029
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "center_lat": 38.2527,
+      "center_lng": -85.7585,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8079
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "center_lat": 29.9511,
+      "center_lng": -90.0715,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8098
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "center_lat": 43.6591,
+      "center_lng": -70.2568,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8028
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "center_lat": 39.2904,
+      "center_lng": -76.6122,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8070
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "center_lat": 42.3601,
+      "center_lng": -71.0589,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8097
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "center_lat": 42.3314,
+      "center_lng": -83.0458,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8051
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "center_lat": 44.9778,
+      "center_lng": -93.265,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8094
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "center_lat": 32.2988,
+      "center_lng": -90.1848,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8085
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "center_lat": 39.0997,
+      "center_lng": -94.5786,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8088
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "center_lat": 45.7833,
+      "center_lng": -108.5007,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8055
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "center_lat": 41.2565,
+      "center_lng": -95.9345,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8033
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "center_lat": 36.1699,
+      "center_lng": -115.1398,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8052
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "center_lat": 42.9956,
+      "center_lng": -71.4548,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8131
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "center_lat": 40.7357,
+      "center_lng": -74.1724,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8064
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "center_lat": 35.0844,
+      "center_lng": -106.6504,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8112
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "center_lat": 40.7128,
+      "center_lng": -74.006,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8055
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "center_lat": 35.7796,
+      "center_lng": -78.6382,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8117
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "center_lat": 46.8772,
+      "center_lng": -96.7898,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8078
+    },
+    {
       "code": "OH",
       "name": "Ohio",
       "center_lat": 39.9612,
       "center_lng": -82.9988,
       "resource_count": 5,
-      "has_shard": true
+      "has_shard": true,
+      "file_bytes": 6903
     },
     {
-      "code": "CA",
-      "name": "California",
-      "center_lat": 34.0522,
-      "center_lng": -118.2437,
+      "code": "OK",
+      "name": "Oklahoma",
+      "center_lat": 35.4676,
+      "center_lng": -97.5164,
       "resource_count": 5,
-      "has_shard": true
+      "has_shard": true,
+      "file_bytes": 8103
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "center_lat": 45.5152,
+      "center_lng": -122.6784,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8044
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "center_lat": 39.9526,
+      "center_lng": -75.1652,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8141
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "center_lat": 41.824,
+      "center_lng": -71.4128,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8117
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "center_lat": 34.0007,
+      "center_lng": -81.0348,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8127
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "center_lat": 43.546,
+      "center_lng": -96.7313,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8125
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "center_lat": 36.1627,
+      "center_lng": -86.7816,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8080
     },
     {
       "code": "TX",
       "name": "Texas",
-      "center_lat": 30.2672,
-      "center_lng": -97.7431,
+      "center_lat": 30.2625,
+      "center_lng": -97.721,
       "resource_count": 5,
-      "has_shard": true
+      "has_shard": true,
+      "file_bytes": 6534
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "center_lat": 40.7608,
+      "center_lng": -111.891,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8069
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "center_lat": 44.4759,
+      "center_lng": -73.2121,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8068
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "center_lat": 37.5407,
+      "center_lng": -77.436,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8055
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "center_lat": 47.6062,
+      "center_lng": -122.3321,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8079
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "center_lat": 38.3498,
+      "center_lng": -81.6326,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8134
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "center_lat": 43.0389,
+      "center_lng": -87.9065,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8078
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "center_lat": 41.14,
+      "center_lng": -104.8202,
+      "resource_count": 5,
+      "has_shard": true,
+      "file_bytes": 8048
     }
   ]
 }

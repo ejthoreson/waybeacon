@@ -393,7 +393,7 @@ export function TriageWizard({
                   ))}
                 </select>
                 <p className="mt-2 text-xs text-wb-muted">
-                  Sample shards are active now for Ohio (OH), California (CA), and Texas (TX), with
+                  All 50 states and DC have offline-ready resource shards cached locally, plus
                   verified nationwide 211 / findhelp fallbacks for every ZIP code.
                 </p>
               </div>
