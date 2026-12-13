@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ActiveTab = 'triage' | 'resources' | 'packet';
 export type CoreNeed = 'housing' | 'health' | 'legal';
-export type IdentityTag = 'foster_youth' | 'disability' | 'lgbtq_affirming';
+export type IdentityTag = 'foster_youth' | 'disability' | 'housing_unstable';
 
 export interface UserPreferences {
   calmMode: boolean;

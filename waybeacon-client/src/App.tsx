@@ -20,6 +20,7 @@ export default function App() {
   } = useUserStore();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('triage');
+  const [hotlinesOpen, setHotlinesOpen] = useState(false);
 
   const crisisElevated =
     state.triage.immediateDanger === true || state.triage.coercionOrConfiscatedDocs;
@@ -28,25 +29,31 @@ export default function App() {
     <div className="min-h-screen bg-wb-bg text-wb-ink">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-wb-brand focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-full focus:bg-wb-brandDeep focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to main content
       </a>
 
       <AccessibilityBar
         prefs={state.prefs}
+        selectedState={state.triage.selectedState}
         onToggleCalm={toggleCalmMode}
         onStepFont={stepFontScale}
         onToggleEasyRead={toggleEasyRead}
         onResetState={resetLocalState}
       />
 
-      <CrisisBanner elevated={crisisElevated} easyRead={state.prefs.easyRead} />
-
       <Navigation
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        selectedState={state.triage.selectedState}
+        hotlinesOpen={hotlinesOpen || crisisElevated}
+        onToggleHotlines={() => setHotlinesOpen((v) => !v)}
+      />
+
+      <CrisisBanner
+        open={hotlinesOpen}
+        elevated={crisisElevated}
+        easyRead={state.prefs.easyRead}
       />
 
       <main id="main-content" className="mx-auto max-w-5xl px-4 py-6 sm:py-8">

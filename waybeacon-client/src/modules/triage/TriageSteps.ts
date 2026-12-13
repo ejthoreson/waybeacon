@@ -87,10 +87,10 @@ export const IDENTITY_CHOICES: readonly TriageChoice<IdentityTag>[] = [
     plainDefinitions: [PLAIN_ENGLISH_GLOSSARY.hcbs],
   },
   {
-    id: 'lgbtq_affirming',
-    title: 'LGBTQ+ Youth Needing Safe Navigation',
-    summary: 'Highlight verified LGBTQ+-affirming clinics, shelters, and crisis lines.',
-    easyRead: 'Show verified places that welcome and respect LGBTQ+ youth.',
+    id: 'housing_unstable',
+    title: 'Housing-Unstable or Unaccompanied Youth',
+    summary: 'Prioritize immediate safe shelter intake, 24/7 youth drop-in centers, and hot meals.',
+    easyRead: 'I do not have a steady place to sleep right now.',
   },
 ] as const;
 

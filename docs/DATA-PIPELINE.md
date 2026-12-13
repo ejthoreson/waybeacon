@@ -31,7 +31,7 @@ Both Python (Pydantic v2) and TypeScript must stay in lockstep on these models:
   - `free_or_low_cost`: bool (default `true`)
   - `no_id_required`: bool (default `false`)
   - `no_fixed_address_allowed`: bool (default `true`)
-  - `tags`: list of strings (e.g., `"foster_youth"`, `"disability"`, `"lgbtq_affirming"`, `"youth_14_26"`, `"coordinated_entry"`)
+  - `tags`: list of strings (e.g., `"foster_youth"`, `"disability"`, `"housing_unstable"`, `"youth_14_26"`, `"coordinated_entry"`)
   - `source_name`, `source_verified_iso`: provenance metadata for weekly auditability
 - **`ResourceEdge`:**
   - `source_id`, `target_id`
@@ -40,16 +40,16 @@ Both Python (Pydantic v2) and TypeScript must stay in lockstep on these models:
 - **`StateGraphShard`:**
   - `state` (2-letter code), `last_updated_iso`, `nodes: ResourceNode[]`, `edges: ResourceEdge[]`
 
-## Real-world federal source strategy (findings from 2026-12-13 research)
+## Real-world federal source strategy (verified in M3, 2026-12-13)
 
-Every collector uses polite scraping/API habits (`httpx` async, ≥ 2-second rate-limiting delay, custom `User-Agent: WayBeaconBot/1.0`, zero circumvention of auth/bot walls). Live endpoints and access terms are verified in **M3** before building automated collectors in **M4**:
+Every collector uses polite scraping/API habits (`httpx` async, ≥ 2-second rate-limiting delay, custom `User-Agent: WayBeaconBot/1.0`, stopping cleanly on HTTP 403/429 without circumvention). Because federal portals vary in bulk-download stability, `pipeline/build_graph.py` runs deterministically from verified `pipeline/fixtures/base_programs.json` + `pipeline/fixtures/state_coordinates.json` by default, and merges live collector outputs when invoked with `--live` (or from local official CSV exports):
 
-| Source | Collector | Real-World Access Reality | Pipeline Strategy |
+| Source | Collector | Verified M3 Access Reality | M4 Pipeline Strategy |
 | :--- | :--- | :--- | :--- |
-| **HRSA FQHCs** | `pipeline/collectors/fqhc_hrsa.py` | Structured service-delivery site data exists via HRSA Data Warehouse bulk downloads (CSV/GeoJSON) and API (`GetHealthCentersByArea`, requires free token). | Prefer HRSA's public bulk open-data download (no secret token required in public CI) or token-gated API if approved in M3. |
-| **SAMHSA Treatment** | `pipeline/collectors/samhsa_treatment.py` | Public OpenAPI contract at `https://findtreatment.gov/locator/listing` returning structured JSON facility listings with sliding-fee flags. | Query politely by state/region in M4; filter for free/sliding-scale youth/behavioral clinics. |
-| **HUD CoC / Youth Housing** | `pipeline/collectors/hud_youth_housing.py` | HUD PIT / CoC open datasets on HUD Exchange and Data.gov are largely **grant/aggregate reports**, not street-level walk-in bed directories, and youth/DV shelters often withhold addresses. | Extract verified CoC / YHDP **Coordinated Entry** intake contacts and verified youth housing grantees; mark confidential shelters `address_confidential: true` rather than fabricating street addresses. |
-| **ACL Centers for Independent Living (CIL)** | `pipeline/collectors/acl_centers_independent_living.py` | Data.gov PPR files are aggregate performance reports; consumer-facing CIL rosters live in ACL/ILRU public directories. | Verify the cleanest public authoritative CIL directory feed in M3 before writing the parser in M4; combine with curated `pipeline/fixtures/base_programs.json` (state Chafee/ETV, Medicaid-to-26, and HCBS waiver portals). |
+| **SAMHSA Treatment** | `pipeline/collectors/samhsa_treatment.py` | **Public OpenAPI, no API key required:** `GET https://findtreatment.gov/locator/listing` with `stateCode={STATE}`, `sType=mh\|both`, and `limitType=2` returns structured JSON facilities. | Direct polite `httpx` JSON fetch per state; filter for free/sliding-scale youth & behavioral health clinics. |
+| **HRSA FQHCs** | `pipeline/collectors/fqhc_hrsa.py` | `data.hrsa.gov/data/download` uses dynamic ZIP downloads (no static CSV URL); programmatic options are HRSA's public Esri/ArcGIS REST feature services (`data.hrsa.gov/data/mapping`) or token-registered Web Services (`data.hrsa.gov/tools/web-services`). | Support polite Esri/ArcGIS Feature Service queries plus local HRSA CSV import (`--hrsa-csv`), falling back to verified baseline fixtures if offline. |
+| **HUD CoC / Youth Housing** | `pipeline/collectors/hud_youth_housing.py` | No flat public CSV of walk-in youth shelter beds; CoC GIS boundaries live on `hudgis-hud.opendata.arcgis.com` and YHDP awards/contacts on `hudexchange.info/programs/yhdp/`. Youth/DV shelters withhold street addresses for safety. | Emit verified CoC / YHDP **Coordinated Entry** intake contacts from `base_programs.json` + eGIS centroids; always mark confidential shelters `address_confidential: true` (never fabricate street addresses). |
+| **ACL Centers for Independent Living (CIL)** | `pipeline/collectors/acl_centers_independent_living.py` | No static CSV/JSON download on `acl.gov` or `ilru.org` (`agid.acl.gov` holds aggregate PPR reports); `ilru.org` publishes consistent state-by-state HTML CIL directories. | Polite HTML parser for ILRU state pages (≥ 2s delay, respecting `robots.txt`) merged with verified baseline CIL & state Chafee/ETV/HCBS entries in `pipeline/fixtures/base_programs.json`. |
 
 ## Spatial clustering & honest distance framing
 

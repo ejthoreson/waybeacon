@@ -147,6 +147,14 @@ describe('WayBeacon core invariants', () => {
     onLineSpy.mockRestore();
   });
 
+  it('immediately opens 1-tap crisis numbers when immediate danger is selected', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Yes — I am in immediate physical danger/i }));
+    expect(screen.getByRole('heading', { name: /Immediate 1-Tap Crisis/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Call 911/i })).toHaveAttribute('href', 'tel:911');
+    expect(screen.getByRole('link', { name: /Call or Text 988/i })).toHaveAttribute('href', 'tel:988');
+  });
+
   it('passes axe-core WCAG accessibility checks across all tabs and Calm Mode', async () => {
     const { container } = render(<App />);
 

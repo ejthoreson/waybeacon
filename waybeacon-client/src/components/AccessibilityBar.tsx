@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { BookOpen, EyeOff, Volume2, VolumeX, Type } from 'lucide-react';
 import type { UserPreferences } from '../state/useUserStore';
 import { QuickExit } from './QuickExit';
+import { OfflineBadge } from './OfflineBadge';
 
 interface AccessibilityBarProps {
   prefs: UserPreferences;
+  selectedState: string;
   onToggleCalm: () => void;
   onStepFont: (direction: 'down' | 'reset' | 'up') => void;
   onToggleEasyRead: () => void;
@@ -14,6 +16,7 @@ interface AccessibilityBarProps {
 
 export function AccessibilityBar({
   prefs,
+  selectedState,
   onToggleCalm,
   onStepFont,
   onToggleEasyRead,
@@ -59,36 +62,57 @@ export function AccessibilityBar({
 
   return (
     <header
-      className="no-print sticky top-0 z-[100] border-b border-wb-border bg-wb-card/95 backdrop-blur-sm"
-      aria-label="Accessibility and quick exit toolbar"
+      className="no-print sticky top-0 z-[100] border-b border-white/10 bg-wb-brandDeep text-[#E2DCD0] shadow-md"
+      aria-label="WayBeacon header and accessibility controls"
     >
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5">
+        {/* Brand Identity */}
+        <div className="flex items-center gap-2.5">
+          <img
+            src="/icons/favicon.svg"
+            alt="WayBeacon logo"
+            className="h-9 w-9 rounded-xl border border-white/15 shadow-sm"
+          />
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-heading text-base font-bold tracking-tight text-white">
+                WayBeacon
+              </span>
+              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#E2DCD0]">
+                {selectedState}
+              </span>
+            </div>
+            <OfflineBadge />
+          </div>
+        </div>
+
+        {/* Sleek Pill Accessibility Controls */}
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={onToggleCalm}
             aria-pressed={prefs.calmMode}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
               prefs.calmMode
-                ? 'border-wb-brand bg-wb-brand text-white'
-                : 'border-wb-border bg-wb-bg text-wb-ink'
+                ? 'bg-[#E2DCD0] text-[#15352B]'
+                : 'bg-white/10 text-[#E2DCD0] hover:bg-white/15'
             }`}
           >
-            <EyeOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{prefs.calmMode ? 'Calm Mode: On' : 'Calm Mode'}</span>
           </button>
 
           <div
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-wb-border bg-wb-bg px-1"
+            className="inline-flex min-h-[40px] items-center rounded-full bg-white/10 px-1"
             role="group"
             aria-label="Text size controls"
           >
-            <Type className="ml-2 mr-1 h-4 w-4 text-wb-muted" aria-hidden="true" />
+            <Type className="ml-2 mr-0.5 h-3.5 w-3.5 opacity-75" aria-hidden="true" />
             <button
               type="button"
               onClick={() => onStepFont('down')}
               aria-label="Decrease text size"
-              className="min-h-[40px] min-w-[36px] rounded px-2 text-sm font-bold text-wb-ink hover:bg-wb-pill"
+              className="min-h-[34px] min-w-[30px] rounded-full px-1.5 text-xs font-bold hover:bg-white/15"
             >
               A-
             </button>
@@ -96,7 +120,7 @@ export function AccessibilityBar({
               type="button"
               onClick={() => onStepFont('reset')}
               aria-label={`Reset text size, currently ${scalePct} percent`}
-              className="min-h-[40px] rounded px-2 text-xs font-semibold text-wb-muted hover:bg-wb-pill"
+              className="min-h-[34px] rounded-full px-1.5 text-[11px] font-semibold opacity-90 hover:bg-white/15"
             >
               {scalePct}%
             </button>
@@ -104,7 +128,7 @@ export function AccessibilityBar({
               type="button"
               onClick={() => onStepFont('up')}
               aria-label="Increase text size"
-              className="min-h-[40px] min-w-[36px] rounded px-2 text-sm font-bold text-wb-ink hover:bg-wb-pill"
+              className="min-h-[34px] min-w-[30px] rounded-full px-1.5 text-xs font-bold hover:bg-white/15"
             >
               A+
             </button>
@@ -114,13 +138,13 @@ export function AccessibilityBar({
             type="button"
             onClick={onToggleEasyRead}
             aria-pressed={prefs.easyRead}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
               prefs.easyRead
-                ? 'border-wb-brand bg-wb-brand text-white'
-                : 'border-wb-border bg-wb-bg text-wb-ink'
+                ? 'bg-[#E2DCD0] text-[#15352B]'
+                : 'bg-white/10 text-[#E2DCD0] hover:bg-white/15'
             }`}
           >
-            <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{prefs.easyRead ? 'Easy Read: On' : 'Easy Read'}</span>
           </button>
 
@@ -129,18 +153,18 @@ export function AccessibilityBar({
             onClick={handleReadAloud}
             disabled={!speechSupported}
             aria-pressed={speaking}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-wb-border bg-wb-bg px-3 py-2 text-sm font-semibold text-wb-ink disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-[#E2DCD0] transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-45"
           >
             {speaking ? (
-              <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <VolumeX className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             ) : (
-              <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             )}
-            <span>{speaking ? 'Stop Reading' : 'Read Aloud'}</span>
+            <span>{speaking ? 'Stop' : 'Listen'}</span>
           </button>
-        </div>
 
-        <QuickExit onBeforeExit={onResetState} />
+          <QuickExit onBeforeExit={onResetState} />
+        </div>
       </div>
     </header>
   );

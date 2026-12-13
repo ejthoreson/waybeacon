@@ -35,7 +35,7 @@ M2 accepted by owner on 2026-12-13 and committed on `implementing-m2`. All autom
 
 Current work mode: closed
 
-Next action: none; M3 continues in `plans/03-m3-federal-data-audit.md` and `plans/MASTER_PLAN.md`.
+Next action: none; M3 continues in `plans/archive/03-m3-federal-data-audit.md` and `plans/MASTER_PLAN.md`.
 
 ## Plan of work and concrete steps
 

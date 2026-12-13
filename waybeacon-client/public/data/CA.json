@@ -4,28 +4,28 @@
   "nodes": [
     {
       "id": "ca_fqhc_la_01",
-      "name": "Los Angeles LGBT Center Health Services (FQHC)",
+      "name": "Saban Community Clinic — Hollywood (FQHC)",
       "category": "medical",
       "organization_type": "fqhc",
-      "description_plain": "Federally Qualified Health Center offering affirming primary medical care, mental health counseling, and free youth navigation regardless of ability to pay.",
+      "description_plain": "Federally Qualified Health Center providing primary medical care, dental, behavioral health, and youth navigation regardless of ability to pay.",
       "easy_read_bullets": [
-        "Free or low-cost medical and mental health care.",
-        "Welcoming and affirming for LGBTQ+ youth.",
-        "No insurance required; Medi-Cal help on site."
+        "Free or low-cost medical, dental, and mental health care.",
+        "No health insurance or state ID required.",
+        "Staff help enroll eligible youth in Medi-Cal."
       ],
-      "address": "1625 N Schrader Blvd",
+      "address": "6043 Hollywood Blvd",
       "address_confidential": false,
       "city": "Los Angeles",
       "state": "CA",
       "zip_code": "90028",
-      "latitude": 34.1003,
-      "longitude": -118.3327,
-      "phone": "323-993-7500",
-      "website": "https://lalgbtcenter.org",
+      "latitude": 34.1016,
+      "longitude": -118.3218,
+      "phone": "323-653-1990",
+      "website": "https://www.sabancommunityclinic.org",
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["lgbtq_affirming", "youth_14_26", "fqhc"],
+      "tags": ["housing_unstable", "youth_14_26", "fqhc", "foster_youth"],
       "source_name": "HRSA Section 330 Mock Seed",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
@@ -52,7 +52,7 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "foster_youth", "lgbtq_affirming"],
+      "tags": ["youth_14_26", "foster_youth", "housing_unstable"],
       "source_name": "Verified 501(c)(3) Mock Seed",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
@@ -79,7 +79,7 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "coordinated_entry", "foster_youth"],
+      "tags": ["youth_14_26", "coordinated_entry", "foster_youth", "housing_unstable"],
       "source_name": "HUD CoC Mock Seed",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
@@ -143,13 +143,13 @@
       "source_id": "ca_fqhc_la_01",
       "target_id": "ca_nonprofit_youth_02",
       "relationship_type": "within_nearby_cluster",
-      "distance_miles": 0.92
+      "distance_miles": 0.29
     },
     {
       "source_id": "ca_fqhc_la_01",
       "target_id": "ca_samhsa_mh_04",
       "relationship_type": "within_nearby_cluster",
-      "distance_miles": 0.60
+      "distance_miles": 0.64
     }
   ]
 }

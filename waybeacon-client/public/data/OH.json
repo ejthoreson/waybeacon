@@ -52,7 +52,7 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "foster_youth", "lgbtq_affirming"],
+      "tags": ["youth_14_26", "foster_youth", "housing_unstable"],
       "source_name": "Verified 501(c)(3) Mock Seed",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
@@ -79,7 +79,7 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "coordinated_entry", "lgbtq_affirming"],
+      "tags": ["youth_14_26", "coordinated_entry", "housing_unstable"],
       "source_name": "HUD CoC Coordinated Entry Mock Seed",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
@@ -129,7 +129,7 @@
       "latitude": 39.9617,
       "longitude": -82.9999,
       "phone": "833-282-7434",
-      "website": "https://bridgestosuccess.jfs.ohio.gov",
+      "website": "https://childrenandyouth.ohio.gov",
       "free_or_low_cost": true,
       "no_id_required": false,
       "no_fixed_address_allowed": true,

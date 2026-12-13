@@ -25,7 +25,6 @@ export async function performQuickExit(
     // Ignore speech API errors.
   }
 
-  // Purge user-state caches if Cache API exists (bounded timeout so exit never hangs offline).
   try {
     if ('caches' in window && typeof window.caches?.keys === 'function') {
       const keys = await Promise.race([
@@ -34,7 +33,9 @@ export async function performQuickExit(
       ]);
       await Promise.allSettled(
         keys
-          .filter((k) => k.toLowerCase().includes('user') || k.toLowerCase().includes('waybeacon-state'))
+          .filter(
+            (k) => k.toLowerCase().includes('user') || k.toLowerCase().includes('waybeacon-state'),
+          )
           .map((k) => window.caches.delete(k)),
       );
     }
@@ -60,12 +61,12 @@ export function QuickExit({ onBeforeExit, redirectFn }: QuickExitProps) {
     <button
       type="button"
       onClick={handleClick}
-      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-wb-accent px-3 py-2 text-sm font-bold text-white shadow-sm hover:opacity-95"
+      className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-wb-accent px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm transition hover:brightness-110"
       title="Clears saved WayBeacon info on this device and opens weather.gov"
       aria-label="Clear My Info and Quick Exit to weather.gov"
     >
       <CloudSun className="h-4 w-4 shrink-0" aria-hidden="true" />
-      <span>Clear My Info / Quick Exit</span>
+      <span>Quick Exit</span>
     </button>
   );
 }

@@ -1,11 +1,11 @@
-import { Compass, MapPin, ClipboardCheck } from 'lucide-react';
+import { Compass, MapPin, ClipboardCheck, PhoneCall, ChevronDown, ChevronUp } from 'lucide-react';
 import type { ActiveTab } from '../state/useUserStore';
-import { OfflineBadge } from './OfflineBadge';
 
 interface NavigationProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
-  selectedState: string;
+  hotlinesOpen: boolean;
+  onToggleHotlines: () => void;
 }
 
 const TABS: { id: ActiveTab; label: string; icon: typeof Compass }[] = [
@@ -14,33 +14,24 @@ const TABS: { id: ActiveTab; label: string; icon: typeof Compass }[] = [
   { id: 'packet', label: 'My Transition Packet', icon: ClipboardCheck },
 ];
 
-export function Navigation({ activeTab, onSelectTab, selectedState }: NavigationProps) {
+export function Navigation({
+  activeTab,
+  onSelectTab,
+  hotlinesOpen,
+  onToggleHotlines,
+}: NavigationProps) {
   return (
     <nav
       aria-label="Primary sections"
-      className="no-print border-b border-wb-border bg-wb-card"
+      className="no-print border-b border-wb-border bg-wb-card/90 backdrop-blur-sm"
     >
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex items-center gap-3">
-          <img
-            src="/icons/favicon.svg"
-            alt="WayBeacon logo"
-            className="h-10 w-10 rounded-lg border border-wb-border"
-          />
-          <div>
-            <p className="font-heading text-lg font-bold leading-tight text-wb-brand">
-              WayBeacon
-            </p>
-            <p className="text-xs text-wb-muted">
-              No login · Saved only on this device · State: {selectedState}
-            </p>
-            <div className="mt-1">
-              <OfflineBadge />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="WayBeacon sections">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+        {/* Segmented Pill Navigation */}
+        <div
+          className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-wb-pill p-1"
+          role="tablist"
+          aria-label="WayBeacon sections"
+        >
           {TABS.map(({ id, label, icon: Icon }) => {
             const active = activeTab === id;
             return (
@@ -50,10 +41,10 @@ export function Navigation({ activeTab, onSelectTab, selectedState }: Navigation
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectTab(id)}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold ${
+                className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-sm font-semibold transition ${
                   active
-                    ? 'border-wb-brand bg-wb-brand text-white'
-                    : 'border-wb-border bg-wb-bg text-wb-ink hover:bg-wb-pill'
+                    ? 'bg-wb-brandDeep text-white shadow-sm'
+                    : 'text-wb-ink hover:bg-wb-card/70'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -61,6 +52,30 @@ export function Navigation({ activeTab, onSelectTab, selectedState }: Navigation
               </button>
             );
           })}
+        </div>
+
+        {/* Compact 24/7 Crisis Quick Access */}
+        <div className="flex items-center gap-2">
+          <a
+            href="tel:988"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-wb-brand px-3.5 py-1.5 text-xs font-bold text-white transition hover:opacity-95"
+          >
+            <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>988 Lifeline</span>
+          </a>
+          <button
+            type="button"
+            onClick={onToggleHotlines}
+            aria-expanded={hotlinesOpen}
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-wb-border bg-wb-bg px-3 py-1.5 text-xs font-semibold text-wb-ink transition hover:bg-wb-pill"
+          >
+            <span>24/7 Hotlines</span>
+            {hotlinesOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
     </nav>

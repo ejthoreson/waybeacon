@@ -52,7 +52,7 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["foster_youth", "youth_14_26", "lgbtq_affirming"],
+      "tags": ["foster_youth", "youth_14_26", "housing_unstable"],
       "source_name": "Verified 501(c)(3) Mock Seed",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },
@@ -79,7 +79,7 @@
       "free_or_low_cost": true,
       "no_id_required": true,
       "no_fixed_address_allowed": true,
-      "tags": ["youth_14_26", "coordinated_entry", "lgbtq_affirming"],
+      "tags": ["youth_14_26", "coordinated_entry", "housing_unstable"],
       "source_name": "HUD CoC Mock Seed",
       "source_verified_iso": "2026-12-13T00:00:00Z"
     },

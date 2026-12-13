@@ -19,7 +19,7 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 - [x] (2026-12-13) Concept validation, competitive/data research, brand selection (`WayBeacon` + 7×7 Soft logo in `assets/brand/`), agentic guidance bootstrap (`AGENTS.md`, `CLAUDE.md`, `PLANS.md`, `docs/*`, `tools/check_repo.py`, `tests/test_repo.py`), and M1 working plan drafted (`plans/archive/01-m1-frontend-core.md`).
 - [x] (2026-12-13) M1: Frontend core scaffolded and verified in `waybeacon-client/` (Warm Daylight + Calm Mode, AccessibilityBar, QuickExit, CrisisBanner, 3-step TriageWizard, ResourceGraphView + 3 mock shards, TransitionPacket + PrintView; 5/5 Vitest tests, 0 warnings); owner-accepted and committed on `implementing-m1` (`plans/archive/01-m1-frontend-core.md`).
 - [x] (2026-12-13) M2: Offline PWA configured (`vite-plugin-pwa` Workbox `GenerateSW`, 37 precached entries / 536.58 KiB, self-hosted `@fontsource` fonts with zero external CDN requests, `OfflineBadge`, `capacitor.config.ts`, 0 `axe-core` WCAG violations, `vite preview` verified); owner-accepted and committed on `implementing-m2` (`plans/archive/02-m2-offline-pwa.md`).
-- [ ] M3: Read-only investigation of live federal data sources (HRSA FQHC, SAMHSA FindTreatment, HUD CoC/YHDP Coordinated Entry, ACL CIL directories) and shelter address-redaction rules.
+- [x] (2026-12-13) M3: Read-only audit of HRSA, SAMHSA, HUD CoC/YHDP, and ACL/ILRU access contracts completed and documented in `docs/DATA-PIPELINE.md`; UI sleek calm-tech redesign, scope cleanup, immediate 1-tap crisis panel, and `tools/check_urls.py` (19/19 HTTP 200) completed and committed on `investigating-m3` (`plans/archive/03-m3-federal-data-audit.md`).
 - [ ] M4: Python data pipeline (`pipeline/`): Pydantic schemas, polite rate-limited collectors, `pipeline/build_graph.py` compiling all 51 state shards + `states_index.json` + ArangoDB JSONL exports, and `pytest` data-safety verification.
 - [ ] M5: Weekly CI/CD automation (`.github/workflows/update_data.yml`) and end-to-end verification (offline disconnect, Quick Exit storage wipe, schema integrity).
 - [ ] M6: Owner-authorized deployment to $0/month static hosting (Cloudflare Pages / Vercel) and optional Capacitor mobile wrap.
@@ -33,6 +33,7 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 
 ## Decision Log
 
+- 2026-12-13, owner: Clarified strict audience scope—WayBeacon is focused on disabled/neurodivergent young adults, youth aging out of foster care, and housing-unstable teens; removed all LGBTQ+ / sexual-orientation filters, tags, and entries from the app, mock shards, and docs. Also requested upgrading the M1/M2 UI from clunky stacked boxes to a sleek, modern calm-tech aesthetic matching the deep-pine & terracotta WayBeacon 7×7 logo while keeping the 1-click flow and neurodivergent Calm Mode.
 - 2026-12-13, owner: Selected unique project name **WayBeacon** (dropping hidden/disguised naming in favor of a clear, calm, psychology-aligned name) and finalized the **7×7 Soft Warm Terracotta** logo (`assets/brand/waybeacon-logo.svg`, `assets/brand/waybeacon-logo.png`: 7×7-pointed terracotta stars + terracotta outer arcs on matte Deep Heritage Pine `#15352B`, low-glare and neurodivergent-friendly). Alternatives rejected: `OpenLantern` (naming conflict), disguised nature/candle names, bright alabaster icon background (too glaring).
 - 2026-12-13, owner: Requested adapting the KOTOR modding agentic guidance structure (`AGENTS.md`, `PLANS.md`, single-source `docs/`, `tools/check_repo.py` + `tests/`) for WayBeacon, incorporating real-world safety and federal data findings.
 - 2026-12-13, agent (routine and reversible; owner may overrule): Kept original reference files (`OpenLantern Prompt.docx`, `Agentic-guidance-kotor-modding/`, `Agentic-guidance-kotor-modding.zip`) untouched and excluded via `.gitignore`; placed WayBeacon guidance at workspace root so Claude Code and other agents discover `AGENTS.md` automatically.
@@ -40,11 +41,11 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 
 ## Outcomes & Retrospective
 
-M1 and M2 are accepted and committed (`plans/archive/01-m1-frontend-core.md`, `plans/archive/02-m2-offline-pwa.md`). M3 (read-only federal data source investigation) is active in `plans/03-m3-federal-data-audit.md`.
+M1–M3 are accepted and committed (`plans/archive/01-m1-frontend-core.md`, `plans/archive/02-m2-offline-pwa.md`, `plans/archive/03-m3-federal-data-audit.md`). M4 (Python data pipeline & 51-shard spatial graph compiler) is active in `plans/04-m4-data-pipeline.md`.
 
-Current work mode: investigation only (M3 on branch `investigating-m3`, owner-authorized 2026-12-13).
+Current work mode: implementation (M4 only, on branch `implementing-m4`, owner-authorized 2026-12-13).
 
-Next action: Complete live source schema/endpoint audit in `plans/03-m3-federal-data-audit.md` and `docs/DATA-PIPELINE.md`, then stop for owner M3 sign-off and M4 go-ahead.
+Next action: Build `pipeline/` in `.venv`, compile all 51 state shards + `states_index.json` + ArangoDB JSONL exports, verify with `pytest`/`ruff`/`mypy`/`check_urls.py`/frontend build, and stop for owner M4 sign-off.
 
 ## Plan of work and concrete steps
 
@@ -72,7 +73,7 @@ All work stays local until the owner approves initializing Git, committing, or d
 
 - Brand assets: `assets/brand/waybeacon-logo.svg`, `assets/brand/waybeacon-logo.png`.
 - Domain docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-UX.md`, `docs/DATA-PIPELINE.md`, `docs/QUALITY.md`, `docs/REFERENCES.md`, `docs/LOG.md`.
-- Active working plan: `plans/03-m3-federal-data-audit.md`.
+- Active working plan: `plans/04-m4-data-pipeline.md`.
 - Repo checks: `tools/check_repo.py`, `tests/test_repo.py`.
 
 ## Interfaces and dependencies
@@ -81,4 +82,4 @@ Linux workspace with Python 3.14.4 (`.venv` for pipeline/dev tools), Node v22.23
 
 ## Revision notes
 
-- 2026-12-13: M1 accepted and committed on `implementing-m1`; plan 01 archived and M2 working plan (`plans/archive/02-m2-offline-pwa.md`) completed and committed on `implementing-m2`; M3 working plan (`plans/03-m3-federal-data-audit.md`) completed on `investigating-m3`.
+- 2026-12-13: M3 accepted and committed on `investigating-m3` (with UI polish, scope cleanup, immediate crisis panel, and live URL checker); plan 03 archived and M4 (`plans/04-m4-data-pipeline.md`) started on `implementing-m4`.

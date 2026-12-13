@@ -38,6 +38,7 @@ PLANNED_PATHS = {
     "waybeacon-client/dist/manifest.webmanifest",
     "pipeline/",
     "pipeline/build_graph.py",
+    "pipeline/collectors/",
     "pipeline/collectors/acl_centers_independent_living.py",
     "pipeline/collectors/fqhc_hrsa.py",
     "pipeline/collectors/hud_youth_housing.py",
@@ -49,6 +50,7 @@ PLANNED_PATHS = {
     "pipeline/requirements.txt",
     "pipeline/schemas.py",
     "pipeline/tests",
+    "pipeline/tests/test_pipeline.py",
     ".github/",
     ".github/workflows/update_data.yml",
 }

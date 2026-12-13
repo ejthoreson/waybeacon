@@ -7,6 +7,10 @@ Python 3.11 or newer. From the repository root:
     python3 tools/check_repo.py
     python3 -m unittest discover -s tests
 
+Whenever external resource links or state shards change (and weekly in CI), also verify every external HTTPS URL responds live:
+
+    python3 tools/check_urls.py
+
 `tools/check_repo.py` verifies:
 - `CLAUDE.md` is strictly `@AGENTS.md`.
 - Every Markdown file directly in `plans/` (`MASTER_PLAN.md`, the active working plan, and `PLANS_TEMPLATE.md`) has all four living sections (`Progress`, `Surprises & Discoveries`, `Decision Log`, `Outcomes & Retrospective`) and a `Current work mode:` line inside `Outcomes & Retrospective`.

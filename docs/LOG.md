@@ -41,12 +41,29 @@ This log only indexes work sessions and points to evidence; execution state live
 - Evidence and results: `typecheck` (0 errors), `lint` (0 warnings), `vitest` (7/7 passed, 0 `axe-core` WCAG violations), `vite build` (1.29s, 37 Workbox precache entries / 536.58 KiB, `dist/sw.js` & `dist/manifest.webmanifest` verified), `python3 tools/check_repo.py` and 8/8 Python tests passed.
 - Decisions: Self-hosted `@fontsource` fonts chosen to guarantee offline typography and zero third-party IP leakage; owner accepted M2, approved commit, and authorized M3.
 - Failures and unknowns: None.
-- Approval state / next step: M2 committed on `implementing-m2`; proceeding to M3 (`plans/03-m3-federal-data-audit.md`) on `investigating-m3`.
+- Approval state / next step: M2 committed on `implementing-m2`; proceeding to M3 (`plans/archive/03-m3-federal-data-audit.md`) on `investigating-m3`.
 
 ## 2026-12-13 — M3 read-only federal data audit completed (awaiting acceptance)
-- Date / plan and milestone / work mode: 2026-12-13 / `plans/03-m3-federal-data-audit.md` (M3) / investigation only.
+- Date / plan and milestone / work mode: 2026-12-13 / `plans/archive/03-m3-federal-data-audit.md` (M3) / investigation only → closed.
 - Actions: Audited live public documentation and access paths for HRSA (`data.hrsa.gov`), SAMHSA (`findtreatment.gov/locator/listing`), HUD CoC/YHDP (`hudexchange.info` & `hudgis-hud.opendata.arcgis.com`), and ACL/ILRU (`acl.gov`, `ilru.org`); updated `docs/DATA-PIPELINE.md`.
 - Evidence and results: All four access contracts documented with zero guessed static CSV links; `python3 tools/check_repo.py` and 8/8 Python tests pass.
-- Decisions: Proposed hybrid deterministic-fixture + opt-in `--live` collector architecture for M4 (`plans/03-m3-federal-data-audit.md`).
+- Decisions: Proposed hybrid deterministic-fixture + opt-in `--live` collector architecture for M4 (`plans/archive/03-m3-federal-data-audit.md`).
 - Failures and unknowns: Live HTTP smoke-test against `findtreatment.gov/locator/listing` deferred to M4 with owner approval.
 - Approval state / next step: M2 committed on `implementing-m2`; M3 findings ready on `investigating-m3` awaiting owner M3 acceptance, commit approval, and M4 go-ahead.
+
+## 2026-12-13 — Owner feedback applied: scope cleanup & sleek calm-tech UI redesign
+- Date / plan and milestone / work mode: 2026-12-13 / UI polish & scope alignment on `investigating-m3` / implementation (owner-requested).
+- Actions:
+  - Removed all LGBTQ+ filters, tags, and entries across `TriageSteps.ts`, `useUserStore.ts`, `OH.json`, `CA.json` (replaced mock FQHC with Saban Community Clinic — Hollywood), `TX.json`, and `docs/DATA-PIPELINE.md`; replaced Step 3's 3rd card with **Housing-Unstable or Unaccompanied Youth**. Recorded decision in `plans/MASTER_PLAN.md`.
+  - Redesigned `AccessibilityBar`, `QuickExit`, `Navigation`, `CrisisBanner`, `TriageWizard`, `ResourceCard`, `ResourceGraphView`, `TransitionPacket`, `App.tsx`, and `index.css` into a sleek matte Deep Heritage Pine (`#15352B`) + Warm Terracotta (`#C86D51`) calm-tech aesthetic (eliminated triple-stacked header bars, added segmented pill tabs, 3-step visual progress deck, icon badges, elevated card surfaces, and live Transition Packet completion bar; Calm Mode remains flat and zero-motion).
+- Evidence and results: `typecheck` (0 errors), `lint` (0 warnings), `vitest` (7/7 passed, 0 `axe-core` WCAG violations), `vite build` (1.33s, Workbox 37 precache entries), scope check (0 LGBTQ+ mentions), `python3 tools/check_repo.py`, and 8/8 Python tests all pass.
+- Approval state / next step: Ready for owner preview (`cd /home/erik/OpenLatern/waybeacon-client && npm run preview`), commit approval, and M4 go-ahead.
+
+## 2026-12-13 — Immediate crisis panel fix & live URL verification step
+- Date / plan and milestone / work mode: 2026-12-13 / Safety & link quality fixes on `investigating-m3` / implementation (owner-requested).
+- Actions:
+  - Fixed `TriageWizard.tsx` so clicking "immediate physical danger" or "controlling me / holding my ID" immediately replaces Step 1 with large 1-tap crisis buttons (`911`, `988`, `1-888-373-7888`, `sms:233733`, `1-800-786-2929`) and added a Vitest regression test.
+  - Added reusable URL liveness checker `tools/check_urls.py` (+ synthetic test `tests/test_urls.py`) and documented it in `docs/QUALITY.md`.
+  - Ran `python3 tools/check_urls.py` live: caught 2 HTTP 404s (`bridgestosuccess.jfs.ohio.gov` → replaced with `https://childrenandyouth.ohio.gov`; `211.org/search?...` → replaced with `https://www.211.org/get-help/housing-expenses`).
+- Evidence and results: Re-verified 19/19 URLs live (HTTP 200), frontend checks (`typecheck`, `lint`, 8/8 Vitest + `axe-core`, `build`), `python3 tools/check_repo.py`, and 9/9 Python tests.
+- Approval state / next step: Ready for owner review, commit approval, and M4 go-ahead.
