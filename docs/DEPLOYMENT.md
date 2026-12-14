@@ -21,19 +21,18 @@ This guide walks step-by-step through publishing WayBeacon on **Cloudflare Pages
 
 ---
 
-## 2. Deploy the static site on Cloudflare Pages ($0/month)
+## 2. Deploy the static site on Cloudflare ($0/month)
 
 1. Sign up for a free account at `https://dash.cloudflare.com`.
-2. Go to **Workers & Pages → Create → Pages → Connect to Git** and select your `waybeacon` repository.
-3. Enter these exact build settings:
-   - **Production branch:** `main`
-   - **Root directory:** `waybeacon-client`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Environment variable:** `NODE_VERSION` = `22`
-4. Click **Save and Deploy**.
-   - Cloudflare Pages builds the offline PWA, automatically applies the strict privacy/security headers in `waybeacon-client/public/_headers` (`Content-Security-Policy`, `Referrer-Policy: no-referrer`, `Permissions-Policy`), and re-deploys automatically whenever the weekly GitHub Action updates state shards.
-   - Keep **Cloudflare Web Analytics OFF** so zero visitor tracking scripts are ever injected.
+2. In the left sidebar, go to **Workers & Pages → Create → From Git repository** and connect your `waybeacon` repository.
+3. Enter these exact build settings (matching the root `wrangler.jsonc` static-assets config):
+   - **Project name:** `waybeacon`
+   - **Build command:** `npm --prefix waybeacon-client ci && npm --prefix waybeacon-client run build`
+   - **Deploy command:** `npx wrangler deploy` *(default)*
+   - *(Optional)* Under **Build variables**, add `NODE_VERSION` = `22`
+4. Click **Deploy** (or **Save and Deploy**).
+   - Cloudflare builds the offline PWA into `waybeacon-client/dist/`, serves it as 100% static assets with unlimited free static asset requests, automatically applies `waybeacon-client/public/_headers` (`Content-Security-Policy`, `Referrer-Policy: no-referrer`, `Permissions-Policy`), and re-deploys automatically whenever the weekly GitHub Action updates state shards.
+   - Keep **Web Analytics / Observability** turned **OFF** so zero visitor tracking scripts are ever injected.
 
 ---
 
