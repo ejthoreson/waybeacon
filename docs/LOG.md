@@ -57,7 +57,7 @@ This log only indexes work sessions and points to evidence; execution state live
   - Removed all LGBTQ+ filters, tags, and entries across `TriageSteps.ts`, `useUserStore.ts`, `OH.json`, `CA.json` (replaced mock FQHC with Saban Community Clinic — Hollywood), `TX.json`, and `docs/DATA-PIPELINE.md`; replaced Step 3's 3rd card with **Housing-Unstable or Unaccompanied Youth**. Recorded decision in `plans/MASTER_PLAN.md`.
   - Redesigned `AccessibilityBar`, `QuickExit`, `Navigation`, `CrisisBanner`, `TriageWizard`, `ResourceCard`, `ResourceGraphView`, `TransitionPacket`, `App.tsx`, and `index.css` into a sleek matte Deep Heritage Pine (`#15352B`) + Warm Terracotta (`#C86D51`) calm-tech aesthetic (eliminated triple-stacked header bars, added segmented pill tabs, 3-step visual progress deck, icon badges, elevated card surfaces, and live Transition Packet completion bar; Calm Mode remains flat and zero-motion).
 - Evidence and results: `typecheck` (0 errors), `lint` (0 warnings), `vitest` (7/7 passed, 0 `axe-core` WCAG violations), `vite build` (1.33s, Workbox 37 precache entries), scope check (0 LGBTQ+ mentions), `python3 tools/check_repo.py`, and 8/8 Python tests all pass.
-- Approval state / next step: Ready for owner preview (`cd /home/erik/OpenLatern/waybeacon-client && npm run preview`), commit approval, and M4 go-ahead.
+- Approval state / next step: Ready for owner preview (`cd waybeacon-client && npm run preview`), commit approval, and M4 go-ahead.
 
 ## 2026-12-13 — Immediate crisis panel fix & live URL verification step
 - Date / plan and milestone / work mode: 2026-12-13 / Safety & link quality fixes on `investigating-m3` / implementation (owner-requested).

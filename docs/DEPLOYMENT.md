@@ -10,7 +10,7 @@ This guide walks step-by-step through publishing WayBeacon on **Cloudflare Pages
 
 1. Create a free account at `https://github.com` and create a new **public** repository (e.g., `waybeacon`).
    - Public repositories receive unlimited free GitHub Actions minutes for the weekly Sunday shard refresh (`.github/workflows/update_data.yml`).
-2. From `/home/erik/OpenLatern` (once you have reviewed and merged your feature branches into `main`):
+2. From your local repository root (once you have reviewed and merged your feature branches into `main`):
 
    ```bash
    git remote add origin https://github.com/<your-username>/waybeacon.git

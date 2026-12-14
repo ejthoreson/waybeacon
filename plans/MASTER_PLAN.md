@@ -29,7 +29,7 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 - Observation (2026-12-13, web research): `OpenLantern` collides with an existing GitHub offline mutual-aid hub (`nfurfaro/open-lantern`), and `Lantern` collides with the VPN `getlantern/lantern`. Resolved by renaming to conflict-free `WayBeacon`.
 - Observation (2026-12-13, web research): Competitive review across FosterClub, Think of Us, iFoster, findhelp.org, 211, Shelter App, One Degree, WIN App, myPlan, and Bright Sky confirmed no mainstream app combines DV-grade zero-knowledge Quick Exit, true offline state-sharded static navigation, neurodivergent Calm/Easy-Read UX, and foster/disability transition checklists.
 - Observation (2026-12-13, web research): Federal open-data quality varies sharply—HRSA (FQHCs) and SAMHSA (`findtreatment.gov/locator/listing`) provide structured facility endpoints/datasets, whereas HUD CoC/PIT and ACL CIL datasets on Data.gov are largely grant/aggregate reports and youth/DV shelters intentionally withhold street addresses. Folded into `docs/SAFETY-PRIVACY.md` (`address_confidential`) and `docs/DATA-PIPELINE.md` (explicit M3 live-source investigation before M4 scrapers).
-- Observation (2026-12-13, local environment check): Workspace has Python 3.14.4, Node v22.23.3, npm 10.9.9, and Pillow (`PIL`). Git is not yet initialized in `/home/erik/OpenLatern`.
+- Observation (2026-12-13, local environment check): Workspace has Python 3.14.4, Node v22.23.3, npm 10.9.9, and Pillow (`PIL`). Git is not yet initialized in the repository root.
 
 ## Decision Log
 
