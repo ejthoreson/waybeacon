@@ -21,7 +21,7 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 - [x] (2026-12-13) M2: Offline PWA configured (`vite-plugin-pwa` Workbox `GenerateSW`, 37 precached entries / 536.58 KiB, self-hosted `@fontsource` fonts with zero external CDN requests, `OfflineBadge`, `capacitor.config.ts`, 0 `axe-core` WCAG violations, `vite preview` verified); owner-accepted and committed on `implementing-m2` (`plans/archive/02-m2-offline-pwa.md`).
 - [x] (2026-12-13) M3: Read-only audit of HRSA, SAMHSA, HUD CoC/YHDP, and ACL/ILRU access contracts completed and documented in `docs/DATA-PIPELINE.md`; UI sleek calm-tech redesign, scope cleanup, immediate 1-tap crisis panel, and `tools/check_urls.py` (19/19 HTTP 200) completed and committed on `investigating-m3` (`plans/archive/03-m3-federal-data-audit.md`).
 - [x] (2026-12-13) M4: Python data pipeline (`pipeline/` in `.venv`) implemented with Pydantic v2 schemas (confidential-address guard), polite federal collectors, KD-Tree/Haversine 3-mile `build_graph.py` compiling all 51 state shards (255 nodes, 496 edges) + `states_index.json` + ArangoDB JSONL exports; 23/23 live URLs HTTP 200, Workbox 85 precache entries (942.17 KiB), `pytest`/`ruff`/`mypy`/frontend/WCAG all green; owner-accepted and committed on `implementing-m4` (`plans/archive/04-m4-data-pipeline.md`).
-- [ ] M5: Weekly CI/CD automation (`.github/workflows/update_data.yml`) and end-to-end verification (offline disconnect, Quick Exit storage wipe, schema integrity).
+- [x] (2026-12-14) M5: Weekly CI/CD automation (`.github/workflows/update_data.yml`), Cloudflare Pages HTTP security/privacy headers (`waybeacon-client/public/_headers` enforced by `tools/check_repo.py`), and full CI/offline/Quick Exit/URL verification completed; owner-accepted and committed on `implementing-m5` (`plans/archive/05-m5-cicd-verification.md`).
 - [ ] M6: Owner-authorized deployment to $0/month static hosting (Cloudflare Pages / Vercel) and optional Capacitor mobile wrap.
 
 ## Surprises & Discoveries
@@ -41,11 +41,11 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 
 ## Outcomes & Retrospective
 
-M1–M4 are accepted and committed (`plans/archive/01-m1-frontend-core.md` through `plans/archive/04-m4-data-pipeline.md`). All 51 US state/DC offline shards and the sleek calm-tech WayBeacon PWA are complete and verified.
+M1–M5 are accepted and committed (`plans/archive/01-m1-frontend-core.md` through `plans/archive/05-m5-cicd-verification.md`). Weekly CI/CD, Cloudflare Pages security headers, all 51 offline state shards, and the WayBeacon PWA are complete and verified.
 
-Current work mode: documentation edit only (awaiting owner go-ahead for M5).
+Current work mode: documentation edit only (M5 committed; awaiting owner direction on M6 scope and live nationwide data enrichment).
 
-Next action: Owner decides whether to authorize **M5** (weekly `.github/workflows/update_data.yml` CI/CD automation + security headers + end-to-end verification), ideally in a fresh chat or after `/compact`.
+Next action: Owner confirms M6 preferences (Cloudflare Pages `.org` launch checklist, optional `.org` email corrections notice, and whether to enrich all 51 shards with live SAMHSA/HRSA/ACL local facilities before publishing).
 
 ## Plan of work and concrete steps
 
@@ -73,7 +73,7 @@ All work stays local until the owner approves initializing Git, committing, or d
 
 - Brand assets: `assets/brand/waybeacon-logo.svg`, `assets/brand/waybeacon-logo.png`.
 - Domain docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-UX.md`, `docs/DATA-PIPELINE.md`, `docs/QUALITY.md`, `docs/REFERENCES.md`, `docs/LOG.md`.
-- Active working plan: none (M1–M4 archived in `plans/archive/`; M5 awaits owner go-ahead).
+- Active working plan: none (M1–M5 archived in `plans/archive/`).
 - Repo checks: `tools/check_repo.py`, `tests/test_repo.py`.
 
 ## Interfaces and dependencies
@@ -83,3 +83,4 @@ Linux workspace with Python 3.14.4 (`.venv` for pipeline/dev tools), Node v22.23
 ## Revision notes
 
 - 2026-12-13: M4 accepted and committed on `implementing-m4` (`plans/archive/04-m4-data-pipeline.md`); awaiting owner go-ahead for M5.
+- 2026-12-14: M5 accepted and committed on `implementing-m5` (`plans/archive/05-m5-cicd-verification.md`, Cloudflare Pages selected by owner); awaiting M6 scope confirmation.

@@ -16,7 +16,7 @@ Whenever external resource links or state shards change (and weekly in CI), also
 - Every Markdown file directly in `plans/` (`MASTER_PLAN.md`, the active working plan, and `PLANS_TEMPLATE.md`) has all four living sections (`Progress`, `Surprises & Discoveries`, `Decision Log`, `Outcomes & Retrospective`) and a `Current work mode:` line inside `Outcomes & Retrospective`.
 - Every backticked repository path in project Markdown starting with a known repository folder (`docs/`, `plans/`, `tools/`, `tests/`, `assets/`, `waybeacon-client/`, `pipeline/`, `.github/`) exists on disk or appears in the explicit planned-path allowlist in `tools/check_repo.py`.
 - No prohibited secret, local scratch, or reference files are tracked/staged in Git (when `.git/` exists).
-- **Privacy & safety guard:** If `waybeacon-client/package.json` or `waybeacon-client/index.html` exists, rejects prohibited auth, remote-DB, or analytics/tracking dependencies and script tags (`docs/SAFETY-PRIVACY.md`).
+- **Privacy & safety guard:** If `waybeacon-client/package.json`, `waybeacon-client/index.html`, or `waybeacon-client/public/_headers` exists, rejects prohibited auth, remote-DB, or analytics/tracking dependencies and script tags (`docs/SAFETY-PRIVACY.md`) and enforces mandatory HTTP privacy/security headers (strict CSP, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `X-Content-Type-Options`, `X-Frame-Options`).
 
 Note: Before Git is initialized, `tools/check_repo.py` prints `Git index check skipped`—this is expected.
 
@@ -58,4 +58,4 @@ If an automated build, typecheck, or test fails **twice consecutively** during i
 
 ## Weekly CI/CD automation (active from M5 onward)
 
-`.github/workflows/update_data.yml` runs weekly on Sundays at `03:00 UTC` (plus manual `workflow_dispatch`): runs approved collectors and `pipeline/build_graph.py`, executes `pytest` and `python3 tools/check_repo.py`, builds `waybeacon-client/`, and commits/deploys updated shards only when validation passes and data changed.
+`.github/workflows/update_data.yml` runs on pull requests/pushes to `main` (read-only `verify` job) and weekly on Sundays at `03:00 UTC` plus manual `workflow_dispatch` (`weekly-refresh` job): compiles all 51 shards via `pipeline/build_graph.py`, executes `tools/check_repo.py`, `unittest`, `ruff`, `mypy`, `pytest`, `tools/check_urls.py --allow-bot-403`, and `waybeacon-client/` `typecheck`/`lint`/`test`/`build` (confirming `dist/sw.js`, `dist/manifest.webmanifest`, and `dist/_headers`), committing updated shards only when validation passes and data changed. Static HTTP security headers are maintained in `waybeacon-client/public/_headers` for Cloudflare Pages.

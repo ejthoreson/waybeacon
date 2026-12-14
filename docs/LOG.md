@@ -76,3 +76,15 @@ This log only indexes work sessions and points to evidence; execution state live
   - Compiled all 51 state shards locally into `waybeacon-client/public/data/`, rebuilt `states_index.json`, and exported `pipeline/exports/arango_{nodes,edges}.jsonl`.
 - Evidence and results: `build_graph.py` compiled 51 shards (255 nodes, 496 proximity edges); `pytest` 4/4 passed; `ruff` & `mypy` clean across 17 files; `tools/check_urls.py` 23/23 HTTP 200 live; frontend `typecheck`/`lint`/8/8 `vitest` + `axe-core`/`build` (85 Workbox precache entries, 942.17 KiB) passed; `tools/check_repo.py` and 9/9 `unittest` passed.
 - Approval state / next step: M4 committed on `implementing-m4` and archived; awaiting owner go-ahead for M5.
+
+## 2026-12-14 — M5 weekly CI/CD automation, Cloudflare Pages security headers & verification
+- Date / plan and milestone / work mode: 2026-12-14 / `plans/archive/05-m5-cicd-verification.md` (M5 S1–S3) / implementation → closed.
+- Actions and exact commands:
+  - Created branch `implementing-m5` and active plan `plans/archive/05-m5-cicd-verification.md`.
+  - Created `.github/workflows/update_data.yml` with read-only `verify` job (PRs/pushes) and `weekly-refresh` job (Sundays `03:00 UTC` + `workflow_dispatch`, zero LLM calls, $0/month free tier).
+  - Created Cloudflare Pages security headers `waybeacon-client/public/_headers` (strict CSP, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `/sw.js` & `/data/*` cache rules).
+  - Updated `tools/check_repo.py`, `tests/test_repo.py`, and `docs/QUALITY.md` to enforce security headers and remove `.github/` from `PLANNED_PATHS`.
+- Evidence and results: Workflow YAML parsed cleanly (`['verify', 'weekly-refresh']`); `tools/check_repo.py` passed; 10/10 `unittest` OK; `ruff` & `mypy` clean (17 files); `build_graph.py` deterministic (51 shards, 255 nodes, 496 edges, 0 diff); 4/4 `pytest` passed; 23/23 live external URLs HTTP 200; frontend `typecheck`/`lint`/8/8 `vitest` + `axe-core`/`build` (85 Workbox precache entries, 942.17 KiB; `dist/sw.js`, `dist/manifest.webmanifest`, `dist/_headers` verified).
+- Decisions: Owner selected Cloudflare Pages for nonprofit/public-good `.org` hosting (recorded in `plans/archive/05-m5-cicd-verification.md`).
+- Failures and unknowns: None.
+- Approval state / next step: M5 accepted and committed on `implementing-m5`; ready for M6 scope confirmation (`.org` launch checklist, feedback channel, and optional nationwide live facility enrichment).

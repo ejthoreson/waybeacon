@@ -115,6 +115,31 @@ class CheckRepoTests(unittest.TestCase):
             self.assertTrue(any("googletagmanager.com" in e for e in errors))
             self.assertTrue(any("fonts.googleapis.com" in e for e in errors))
 
+    def test_privacy_guard_checks_security_headers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _make_valid_repo(root)
+            pub = root / "waybeacon-client" / "public"
+            pub.mkdir(parents=True)
+            (pub / "_headers").write_text(
+                "/*\n  X-Frame-Options: DENY\n", encoding="utf-8"
+            )
+            errors = check(root)
+            self.assertTrue(any("content-security-policy:" in e for e in errors))
+            self.assertTrue(any("referrer-policy: no-referrer" in e for e in errors))
+            self.assertTrue(any("permissions-policy:" in e for e in errors))
+
+            (pub / "_headers").write_text(
+                "/*\n"
+                "  Content-Security-Policy: default-src 'self'; font-src 'self'; connect-src 'self'\n"
+                "  Referrer-Policy: no-referrer\n"
+                "  X-Content-Type-Options: nosniff\n"
+                "  X-Frame-Options: DENY\n"
+                "  Permissions-Policy: geolocation=()\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(check(root), [])
+
     def test_forbidden_paths_caught(self) -> None:
         self.assertTrue(forbidden_path(".env"))
         self.assertTrue(forbidden_path(".env.local"))

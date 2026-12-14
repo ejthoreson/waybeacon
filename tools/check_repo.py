@@ -36,8 +36,7 @@ PLANNED_PATHS = {
     "waybeacon-client/dist/",
     "waybeacon-client/dist/sw.js",
     "waybeacon-client/dist/manifest.webmanifest",
-    ".github/",
-    ".github/workflows/update_data.yml",
+    "waybeacon-client/dist/_headers",
 }
 
 FORBIDDEN_PACKAGE_PREFIXES = (
@@ -74,6 +73,17 @@ FORBIDDEN_HTML_MARKERS = (
     "cdn.segment.com",
     "fonts.googleapis.com",
     "fonts.gstatic.com",
+)
+
+REQUIRED_SECURITY_HEADERS = (
+    "content-security-policy:",
+    "default-src 'self'",
+    "connect-src 'self'",
+    "font-src 'self'",
+    "referrer-policy: no-referrer",
+    "x-content-type-options: nosniff",
+    "x-frame-options: deny",
+    "permissions-policy:",
 )
 
 WORKING_PLAN_RE = re.compile(r"^\d{2}-.+\.md$")
@@ -234,6 +244,15 @@ def check_privacy_guard(root: Path) -> list[str]:
             if marker in html:
                 errors.append(
                     f"waybeacon-client/index.html: prohibited tracking/analytics marker '{marker}'."
+                )
+
+    headers_file = root / "waybeacon-client" / "public" / "_headers"
+    if headers_file.is_file():
+        headers_text = headers_file.read_text(encoding="utf-8").lower()
+        for required in REQUIRED_SECURITY_HEADERS:
+            if required not in headers_text:
+                errors.append(
+                    f"waybeacon-client/public/_headers: missing required privacy/security directive '{required}'."
                 )
 
     return errors
