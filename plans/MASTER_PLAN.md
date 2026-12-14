@@ -22,7 +22,7 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 - [x] (2026-12-13) M3: Read-only audit of HRSA, SAMHSA, HUD CoC/YHDP, and ACL/ILRU access contracts completed and documented in `docs/DATA-PIPELINE.md`; UI sleek calm-tech redesign, scope cleanup, immediate 1-tap crisis panel, and `tools/check_urls.py` (19/19 HTTP 200) completed and committed on `investigating-m3` (`plans/archive/03-m3-federal-data-audit.md`).
 - [x] (2026-12-13) M4: Python data pipeline (`pipeline/` in `.venv`) implemented with Pydantic v2 schemas (confidential-address guard), polite federal collectors, KD-Tree/Haversine 3-mile `build_graph.py` compiling all 51 state shards (255 nodes, 496 edges) + `states_index.json` + ArangoDB JSONL exports; 23/23 live URLs HTTP 200, Workbox 85 precache entries (942.17 KiB), `pytest`/`ruff`/`mypy`/frontend/WCAG all green; owner-accepted and committed on `implementing-m4` (`plans/archive/04-m4-data-pipeline.md`).
 - [x] (2026-12-14) M5: Weekly CI/CD automation (`.github/workflows/update_data.yml`), Cloudflare Pages HTTP security/privacy headers (`waybeacon-client/public/_headers` enforced by `tools/check_repo.py`), and full CI/offline/Quick Exit/URL verification completed; owner-accepted and committed on `implementing-m5` (`plans/archive/05-m5-cicd-verification.md`).
-- [ ] M6: Owner-authorized deployment to $0/month static hosting (Cloudflare Pages / Vercel) and optional Capacitor mobile wrap.
+- [x] (2026-12-14) M6: Nationwide enrichment across all 51 states (**30,197 verified local connections**, **75,178 proximity edges** from live HRSA/SAMHSA/HUD CoC/ACL ILRU), large-shard PWA & UI search/pagination optimization, `updates@waybeacon.org` footer, and `docs/DEPLOYMENT.md` Cloudflare Pages `.org` launch guide; owner-accepted, committed on `implementing-m6`, and merged into `main` (`plans/archive/06-m6-nationwide-data-and-launch.md`).
 
 ## Surprises & Discoveries
 
@@ -41,11 +41,11 @@ Domain rules live in single-source docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-
 
 ## Outcomes & Retrospective
 
-M1–M5 are accepted and committed (`plans/archive/01-m1-frontend-core.md` through `plans/archive/05-m5-cicd-verification.md`). Weekly CI/CD, Cloudflare Pages security headers, all 51 offline state shards, and the WayBeacon PWA are complete and verified.
+All milestones M1–M6 are complete, verified, accepted, archived (`plans/archive/01-m1-frontend-core.md` through `plans/archive/06-m6-nationwide-data-and-launch.md`), and merged onto `main`. WayBeacon ships with 30,197 verified nationwide local connections across all 51 state shards, full offline PWA support, weekly $0/month GitHub Actions automation, Cloudflare Pages security headers, and `docs/DEPLOYMENT.md`.
 
-Current work mode: documentation edit only (M5 committed; awaiting owner direction on M6 scope and live nationwide data enrichment).
+Current work mode: documentation edit only (M1–M6 complete on `main`; ready for owner-directed GitHub push and Cloudflare Pages `.org` deployment).
 
-Next action: Owner confirms M6 preferences (Cloudflare Pages `.org` launch checklist, optional `.org` email corrections notice, and whether to enrich all 51 shards with live SAMHSA/HRSA/ACL local facilities before publishing).
+Next action: Owner follows `docs/DEPLOYMENT.md` to push `main` to GitHub, connect Cloudflare Pages ($0/month), register a `.org` domain, and enable free `updates@waybeacon.org` email forwarding whenever ready.
 
 ## Plan of work and concrete steps
 
@@ -73,7 +73,8 @@ All work stays local until the owner approves initializing Git, committing, or d
 
 - Brand assets: `assets/brand/waybeacon-logo.svg`, `assets/brand/waybeacon-logo.png`.
 - Domain docs: `docs/SAFETY-PRIVACY.md`, `docs/DESIGN-UX.md`, `docs/DATA-PIPELINE.md`, `docs/QUALITY.md`, `docs/REFERENCES.md`, `docs/LOG.md`.
-- Active working plan: none (M1–M5 archived in `plans/archive/`).
+- Active working plan: none (M1–M6 all archived in `plans/archive/`).
+- Launch guide: `docs/DEPLOYMENT.md`.
 - Repo checks: `tools/check_repo.py`, `tests/test_repo.py`.
 
 ## Interfaces and dependencies
@@ -84,3 +85,4 @@ Linux workspace with Python 3.14.4 (`.venv` for pipeline/dev tools), Node v22.23
 
 - 2026-12-13: M4 accepted and committed on `implementing-m4` (`plans/archive/04-m4-data-pipeline.md`); awaiting owner go-ahead for M5.
 - 2026-12-14: M5 accepted and committed on `implementing-m5` (`plans/archive/05-m5-cicd-verification.md`, Cloudflare Pages selected by owner); awaiting M6 scope confirmation.
+- 2026-12-14: M6 accepted, archived (`plans/archive/06-m6-nationwide-data-and-launch.md`), committed on `implementing-m6`, and merged into `main` (30,197 verified nationwide connections + `docs/DEPLOYMENT.md`).

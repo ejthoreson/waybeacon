@@ -40,16 +40,16 @@ Both Python (Pydantic v2) and TypeScript must stay in lockstep on these models:
 - **`StateGraphShard`:**
   - `state` (2-letter code), `last_updated_iso`, `nodes: ResourceNode[]`, `edges: ResourceEdge[]`
 
-## Real-world federal source strategy (verified in M3, 2026-12-13)
+## Real-world federal source strategy (live-verified in M6, 2026-12-14)
 
-Every collector uses polite scraping/API habits (`httpx` async, ≥ 2-second rate-limiting delay, custom `User-Agent: WayBeaconBot/1.0`, stopping cleanly on HTTP 403/429 without circumvention). Because federal portals vary in bulk-download stability, `pipeline/build_graph.py` runs deterministically from verified `pipeline/fixtures/base_programs.json` + `pipeline/fixtures/state_coordinates.json` by default, and merges live collector outputs when invoked with `--live` (or from local official CSV exports):
+Every collector uses polite scraping/API habits (`httpx` async, respectful pacing, custom `User-Agent`, stopping cleanly on HTTP errors without circumvention, and stripping social-media domains). `pipeline/build_graph.py` runs deterministically from verified `pipeline/fixtures/base_programs.json` + `pipeline/fixtures/state_coordinates.json` by default, and fetches all four nationwide live registries when invoked with `--live`:
 
-| Source | Collector | Verified M3 Access Reality | M4 Pipeline Strategy |
+| Source | Collector | Live-Verified M6 Endpoint | Nationwide Pipeline Strategy |
 | :--- | :--- | :--- | :--- |
-| **SAMHSA Treatment** | `pipeline/collectors/samhsa_treatment.py` | **Public OpenAPI, no API key required:** `GET https://findtreatment.gov/locator/listing` with `stateCode={STATE}`, `sType=mh\|both`, and `limitType=2` returns structured JSON facilities. | Direct polite `httpx` JSON fetch per state; filter for free/sliding-scale youth & behavioral health clinics. |
-| **HRSA FQHCs** | `pipeline/collectors/fqhc_hrsa.py` | `data.hrsa.gov/data/download` uses dynamic ZIP downloads (no static CSV URL); programmatic options are HRSA's public Esri/ArcGIS REST feature services (`data.hrsa.gov/data/mapping`) or token-registered Web Services (`data.hrsa.gov/tools/web-services`). | Support polite Esri/ArcGIS Feature Service queries plus local HRSA CSV import (`--hrsa-csv`), falling back to verified baseline fixtures if offline. |
-| **HUD CoC / Youth Housing** | `pipeline/collectors/hud_youth_housing.py` | No flat public CSV of walk-in youth shelter beds; CoC GIS boundaries live on `hudgis-hud.opendata.arcgis.com` and YHDP awards/contacts on `hudexchange.info/programs/yhdp/`. Youth/DV shelters withhold street addresses for safety. | Emit verified CoC / YHDP **Coordinated Entry** intake contacts from `base_programs.json` + eGIS centroids; always mark confidential shelters `address_confidential: true` (never fabricate street addresses). |
-| **ACL Centers for Independent Living (CIL)** | `pipeline/collectors/acl_centers_independent_living.py` | No static CSV/JSON download on `acl.gov` or `ilru.org` (`agid.acl.gov` holds aggregate PPR reports); `ilru.org` publishes consistent state-by-state HTML CIL directories. | Polite HTML parser for ILRU state pages (≥ 2s delay, respecting `robots.txt`) merged with verified baseline CIL & state Chafee/ETV/HCBS entries in `pipeline/fixtures/base_programs.json`. |
+| **HRSA FQHCs** | `pipeline/collectors/fqhc_hrsa.py` | Direct official CSV stream: `https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv` (HTTP 200 with `Accept: */*`). | Streams all active US Section 330 community health centers (~17,900+ clinics) in one request (also supports local `--hrsa-csv`). |
+| **SAMHSA Treatment** | `pipeline/collectors/samhsa_treatment.py` | Public JSON API (no API key): `https://findtreatment.gov/locator/exportsAsJson/v2` (`sType=mh`, `limitType=2`, `pageSize=500`). | Politely paginates all US behavioral health clinics (~12,000+ facilities) with validated WGS84 coordinates. |
+| **HUD CoC / Youth Housing** | `pipeline/collectors/hud_youth_housing.py` | Official HUD ArcGIS FeatureServer (`Continuum_of_Care_Grantee_Areas`, `returnCentroid=true&outSR=4326`, `resultRecordCount=500`). | Fetches all ~387 regional CoCs nationwide with WGS84 centroids; always enforces `address_confidential: true` (never exposes shelter street addresses). |
+| **ACL Centers for Independent Living (CIL)** | `pipeline/collectors/acl_centers_independent_living.py` | Live ILRU state directory pages: `https://www.ilru.org/cil-directory/{state}` (`<li class="rounded-md">` cards). | Politely parses all ~650+ real local CIL offices across all 51 jurisdictions, geocoding via local ZIP centroids and excluding social links. |
 
 ## Spatial clustering & honest distance framing
 

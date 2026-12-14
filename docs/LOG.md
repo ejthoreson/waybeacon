@@ -88,3 +88,14 @@ This log only indexes work sessions and points to evidence; execution state live
 - Decisions: Owner selected Cloudflare Pages for nonprofit/public-good `.org` hosting (recorded in `plans/archive/05-m5-cicd-verification.md`).
 - Failures and unknowns: None.
 - Approval state / next step: M5 accepted and committed on `implementing-m5`; ready for M6 scope confirmation (`.org` launch checklist, feedback channel, and optional nationwide live facility enrichment).
+
+## 2026-12-14 — M6 nationwide 30,197-connection enrichment, large-shard UI/PWA optimization & launch guide
+- Date / plan and milestone / work mode: 2026-12-14 / `plans/archive/06-m6-nationwide-data-and-launch.md` (M6 S1–S3) / implementation → closed.
+- Actions and exact commands:
+  - Created branch `implementing-m6`, probed live federal/public open-data endpoints, and upgraded `pipeline/collectors/{fqhc_hrsa,samhsa_treatment,hud_youth_housing,acl_centers_independent_living}.py` and `pipeline/build_graph.py`.
+  - Ran `.venv/bin/python pipeline/build_graph.py --live`: compiled all 51 state shards with **30,197 verified connections** and **75,178 proximity edges** (HRSA=17,976, SAMHSA=12,093, HUD CoC=381, ACL/ILRU CIL=652 + curated/state anchors).
+  - Updated `waybeacon-client/vite.config.ts` (`globIgnores: ['data/[A-Z][A-Z].json']` for 548.92 KiB fast first-load precache + `CacheFirst` on-demand state caching), `ResourceGraphView.tsx` (city/clinic/ZIP search, category pills, offline ZIP centroid lookup, 24/page pagination), `App.tsx` (`updates@waybeacon.org` footer omitting "personal situation" wording per owner), `tools/check_urls.py` (concurrent checks), `docs/DATA-PIPELINE.md`, and `docs/DEPLOYMENT.md`.
+- Evidence and results: `ruff`/`mypy` (17/17 clean), `pytest` 4/4 passed across all 30,197 nodes, `tools/check_repo.py` passed, `unittest` 10/10 OK, `tools/check_urls.py` 23/23 HTTP 200 live, frontend `typecheck`/`lint`/9/9 `vitest` + `axe-core`/`build` (34 precache entries, 548.92 KiB; `dist/sw.js`, `dist/manifest.webmanifest`, `dist/_headers` verified).
+- Decisions: Owner requested full nationwide local connections and approved `updates@waybeacon.org` footer copy without "personal situation" language (recorded in `plans/archive/06-m6-nationwide-data-and-launch.md`).
+- Failures and unknowns: None.
+- Approval state / next step: M6 accepted, committed on `implementing-m6`, archived, and merged cleanly into `main`; ready for owner-directed GitHub push and Cloudflare Pages `.org` launch per `docs/DEPLOYMENT.md`.

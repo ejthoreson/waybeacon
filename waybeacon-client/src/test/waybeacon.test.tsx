@@ -155,6 +155,16 @@ describe('WayBeacon core invariants', () => {
     expect(screen.getByRole('link', { name: /Call or Text 988/i })).toHaveAttribute('href', 'tel:988');
   });
 
+  it('renders the safety-scoped resource update email footer cleanly', () => {
+    render(<App />);
+    const link = screen.getByRole('link', { name: /updates@waybeacon\.org/i });
+    expect(link).toHaveAttribute(
+      'href',
+      'mailto:updates@waybeacon.org?subject=WayBeacon%20Resource%20Update',
+    );
+    expect(document.body.textContent ?? '').not.toMatch(/personal situation/i);
+  });
+
   it('passes axe-core WCAG accessibility checks across all tabs and Calm Mode', async () => {
     const { container } = render(<App />);
 

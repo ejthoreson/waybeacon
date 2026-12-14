@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Compass, ExternalLink, Layers, LocateFixed, PhoneCall } from 'lucide-react';
+import { Compass, ExternalLink, Layers, LocateFixed, PhoneCall, Search } from 'lucide-react';
 import type { CoreNeed, TriageState } from '../../state/useUserStore';
-import type { ResourceNode, StateGraphShard } from '../../types/graph';
+import type { ResourceCategory, StateGraphShard } from '../../types/graph';
 import { ResourceCard } from '../../components/ResourceCard';
 import { haversineMiles } from './Haversine';
 import { buildAnchorClusters } from './ProximityBundler';
@@ -13,21 +13,22 @@ interface ResourceGraphViewProps {
   onUpdateTriage: (patch: Partial<TriageState>) => void;
 }
 
-const NEED_TO_CATEGORIES: Record<CoreNeed, ResourceNode['category'][]> = {
+const NEED_TO_CATEGORIES: Record<CoreNeed, ResourceCategory[]> = {
   housing: ['housing', 'food'],
   health: ['medical', 'mental_health'],
   legal: ['legal_rights'],
 };
 
-const SAMPLE_ZIP_COORDS: Record<string, { lat: number; lng: number }> = {
-  '43215': { lat: 39.9612, lng: -82.9988 },
-  '43222': { lat: 39.9584, lng: -83.0289 },
-  '43201': { lat: 39.9839, lng: -82.9908 },
-  '90028': { lat: 34.1003, lng: -118.3267 },
-  '90038': { lat: 34.0933, lng: -118.3266 },
-  '78702': { lat: 30.2625, lng: -97.721 },
-  '78704': { lat: 30.2493, lng: -97.7689 },
-};
+const CATEGORY_FILTERS: { id: 'all' | ResourceCategory; label: string }[] = [
+  { id: 'all', label: 'All Services' },
+  { id: 'housing', label: 'Housing & Shelter' },
+  { id: 'medical', label: 'Free/Low-Cost Clinics' },
+  { id: 'mental_health', label: 'Mental Health' },
+  { id: 'legal_rights', label: 'Disability & Legal' },
+  { id: 'food', label: 'Food & Drop-In' },
+];
+
+const PAGE_SIZE = 24;
 
 export function ResourceGraphView({
   triage,
@@ -39,12 +40,16 @@ export function ResourceGraphView({
   const [shardMissing, setShardMissing] = useState(false);
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [geoMessage, setGeoMessage] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | ResourceCategory>('all');
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
 
   useEffect(() => {
     let cancelled = false;
     const loadShard = async () => {
       setLoading(true);
       setShardMissing(false);
+      setVisibleLimit(PAGE_SIZE);
       try {
         const res = await fetch(`/data/${triage.selectedState}.json`);
         if (!res.ok) {
@@ -73,14 +78,23 @@ export function ResourceGraphView({
     };
   }, [triage.selectedState]);
 
+  // Derive local coordinates from any 5-digit ZIP present in the active state shard (100% offline).
   const activeOrigin = useMemo(() => {
     if (userCoords) return userCoords;
     const cleanZip = triage.zipCode.trim().slice(0, 5);
-    if (cleanZip && SAMPLE_ZIP_COORDS[cleanZip]) {
-      return SAMPLE_ZIP_COORDS[cleanZip];
-    }
-    return null;
-  }, [userCoords, triage.zipCode]);
+    if (!cleanZip || !shard || cleanZip.length < 3) return null;
+
+    const exact = shard.nodes.filter((n) => n.zip_code === cleanZip);
+    const pool =
+      exact.length > 0
+        ? exact
+        : shard.nodes.filter((n) => n.zip_code.startsWith(cleanZip.slice(0, 3)));
+    if (pool.length === 0) return null;
+
+    const lat = pool.reduce((sum, n) => sum + n.latitude, 0) / pool.length;
+    const lng = pool.reduce((sum, n) => sum + n.longitude, 0) / pool.length;
+    return { lat, lng };
+  }, [userCoords, triage.zipCode, shard]);
 
   const filteredNodes = useMemo(() => {
     if (!shard) return [];
@@ -89,13 +103,26 @@ export function ResourceGraphView({
       triage.needs.length > 0
         ? new Set(triage.needs.flatMap((n) => NEED_TO_CATEGORIES[n]))
         : null;
+    const q = searchQuery.trim().toLowerCase();
+    const cleanZip = triage.zipCode.trim();
 
-    const scored = shard.nodes.map((node) => {
+    const matching = shard.nodes.filter((node) => {
+      if (categoryFilter !== 'all' && node.category !== categoryFilter) return false;
+      if (q) {
+        const haystack =
+          `${node.name} ${node.city} ${node.zip_code} ${node.address} ${node.description_plain}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const scored = matching.map((node) => {
       let score = 0;
       if (allowedCategories && allowedCategories.has(node.category)) score += 3;
       for (const id of triage.identities) {
         if (node.tags.includes(id)) score += 2;
       }
+      if (cleanZip.length === 5 && node.zip_code === cleanZip) score += 4;
       const dist = activeOrigin
         ? haversineMiles(activeOrigin.lat, activeOrigin.lng, node.latitude, node.longitude)
         : null;
@@ -103,26 +130,39 @@ export function ResourceGraphView({
     });
 
     scored.sort((a, b) => {
+      if (activeOrigin && a.dist !== null && b.dist !== null) {
+        // When the user gave a ZIP or on-device GPS, keep nearby services first,
+        // breaking ties by triage relevance score.
+        const aNear = a.dist <= 25 ? 1 : 0;
+        const bNear = b.dist <= 25 ? 1 : 0;
+        if (aNear !== bNear) return bNear - aNear;
+        if (Math.abs(a.dist - b.dist) > 1.5) return a.dist - b.dist;
+      }
       if (b.score !== a.score) return b.score - a.score;
       if (a.dist !== null && b.dist !== null) return a.dist - b.dist;
       return a.node.name.localeCompare(b.node.name);
     });
 
     return scored;
-  }, [shard, triage.needs, triage.identities, activeOrigin]);
+  }, [shard, triage.needs, triage.identities, triage.zipCode, activeOrigin, searchQuery, categoryFilter]);
+
+  const visibleSlice = useMemo(
+    () => filteredNodes.slice(0, visibleLimit),
+    [filteredNodes, visibleLimit],
+  );
 
   const { clusters, standalone } = useMemo(
-    () => buildAnchorClusters(filteredNodes.map((item) => item.node)),
-    [filteredNodes],
+    () => buildAnchorClusters(visibleSlice.map((item) => item.node)),
+    [visibleSlice],
   );
 
   const distById = useMemo(() => {
     const map = new Map<string, number | null>();
-    for (const item of filteredNodes) {
+    for (const item of visibleSlice) {
       map.set(item.node.id, item.dist);
     }
     return map;
-  }, [filteredNodes]);
+  }, [visibleSlice]);
 
   const handleUseLocation = () => {
     if (!('geolocation' in navigator)) {
@@ -155,6 +195,11 @@ export function ResourceGraphView({
             </p>
             <h1 id="resources-heading" className="mt-1 font-heading text-2xl font-bold text-white">
               Verified Services in {triage.selectedState}
+              {shard && (
+                <span className="ml-2 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-[#E2DCD0] align-middle">
+                  {shard.nodes.length.toLocaleString()} local connections
+                </span>
+              )}
             </h1>
             <p className="mt-1 text-sm text-[#C8D6D0]">
               {easyRead
@@ -164,7 +209,7 @@ export function ResourceGraphView({
           </div>
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label htmlFor="graph-state-select" className="block text-xs font-bold text-[#E2DCD0]">
               State Shard
@@ -194,9 +239,35 @@ export function ResourceGraphView({
               maxLength={5}
               placeholder="e.g. 43215, 90028, 78702"
               value={triage.zipCode}
-              onChange={(e) => onUpdateTriage({ zipCode: e.target.value.replace(/[^0-9]/g, '') })}
+              onChange={(e) => {
+                setVisibleLimit(PAGE_SIZE);
+                onUpdateTriage({ zipCode: e.target.value.replace(/[^0-9]/g, '') });
+              }}
               className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/50"
             />
+          </div>
+
+          <div>
+            <label htmlFor="graph-search-input" className="block text-xs font-bold text-[#E2DCD0]">
+              Search City or Service
+            </label>
+            <div className="relative mt-1.5">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/60"
+                aria-hidden="true"
+              />
+              <input
+                id="graph-search-input"
+                type="search"
+                placeholder="City, clinic, or keyword"
+                value={searchQuery}
+                onChange={(e) => {
+                  setVisibleLimit(PAGE_SIZE);
+                  setSearchQuery(e.target.value);
+                }}
+                className="min-h-[44px] w-full rounded-xl border border-white/15 bg-white/10 py-2 pl-9 pr-3 text-sm text-white placeholder:text-white/50"
+              />
+            </div>
           </div>
 
           <div className="flex items-end">
@@ -211,6 +282,35 @@ export function ResourceGraphView({
           </div>
         </div>
 
+        {/* Category Filter Pills */}
+        <div
+          className="mt-4 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter services by category"
+        >
+          {CATEGORY_FILTERS.map((cat) => {
+            const active = categoryFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setVisibleLimit(PAGE_SIZE);
+                  setCategoryFilter(cat.id);
+                }}
+                className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? 'bg-wb-accent text-white shadow-sm'
+                    : 'border border-white/15 bg-white/10 text-[#E2DCD0] hover:bg-white/20'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
         {geoMessage && <p className="mt-2.5 text-xs text-[#E2DCD0]">{geoMessage}</p>}
       </div>
 
@@ -223,18 +323,34 @@ export function ResourceGraphView({
       {!loading && shardMissing && (
         <div className="wb-card-surface rounded-2xl p-6">
           <h2 className="font-heading text-lg font-bold text-wb-ink">
-            Offline shard for {triage.selectedState} arrives in Milestone 4
+            Offline shard for {triage.selectedState} is not cached yet
           </h2>
           <p className="mt-1 text-sm text-wb-muted">
-            Full sample shards are ready now for <strong>OH</strong>, <strong>CA</strong>, and{' '}
-            <strong>TX</strong>. Switch states above to explore them, or use the verified national
-            directories below right now.
+            Reconnect briefly once to download and cache {triage.selectedState} for offline use, or
+            dial <strong>211</strong> / <strong>988</strong> right now.
           </p>
         </div>
       )}
 
-      {!loading && shard && (
+      {!loading && shard && filteredNodes.length === 0 && (
+        <div className="wb-card-surface rounded-2xl p-6">
+          <h2 className="font-heading text-base font-bold text-wb-ink">
+            No listings matched that search in {shard.state}
+          </h2>
+          <p className="mt-1 text-sm text-wb-muted">
+            Try clearing the search box or switching back to <strong>All Services</strong>.
+          </p>
+        </div>
+      )}
+
+      {!loading && shard && filteredNodes.length > 0 && (
         <div className="space-y-6">
+          <p className="text-xs font-semibold text-wb-muted">
+            Showing {visibleSlice.length.toLocaleString()} of{' '}
+            {filteredNodes.length.toLocaleString()} verified services in {shard.state}
+            {activeOrigin ? ' (sorted nearest to your ZIP / device)' : ''}.
+          </p>
+
           {clusters.map((cluster) => (
             <div
               key={cluster.id}
@@ -289,6 +405,19 @@ export function ResourceGraphView({
                   />
                 ))}
               </div>
+            </div>
+          )}
+
+          {visibleSlice.length < filteredNodes.length && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((n) => n + PAGE_SIZE)}
+                className="min-h-[44px] rounded-full border border-wb-border bg-wb-card px-6 py-2.5 text-sm font-bold text-wb-ink shadow-sm transition hover:bg-wb-pill"
+              >
+                Show {Math.min(PAGE_SIZE, filteredNodes.length - visibleSlice.length)} more verified
+                services ({(filteredNodes.length - visibleSlice.length).toLocaleString()} remaining)
+              </button>
             </div>
           )}
         </div>

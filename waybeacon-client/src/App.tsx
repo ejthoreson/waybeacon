@@ -85,6 +85,25 @@ export default function App() {
           />
         )}
       </main>
+
+      <footer className="no-print mt-10 border-t border-wb-border bg-wb-card/60 px-4 py-6 text-xs text-wb-muted">
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            <strong className="text-wb-ink">Suggest a resource update:</strong>{' '}
+            <a
+              href="mailto:updates@waybeacon.org?subject=WayBeacon%20Resource%20Update"
+              className="font-semibold text-wb-brand underline hover:text-wb-ink"
+            >
+              updates@waybeacon.org
+            </a>{' '}
+            — report a broken phone number, closed clinic, or verified local program.
+          </p>
+          <p className="text-[11px] text-wb-muted">
+            Email is not monitored 24/7 for emergencies — dial <strong>911</strong>,{' '}
+            <strong>988</strong>, or <strong>211</strong> for immediate help.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
