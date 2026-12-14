@@ -34,7 +34,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,json,png,svg,woff,woff2}'],
-        globIgnores: ['data/[A-Z][A-Z].json'],
+        globIgnores: ['data/[A-Z][A-Z].json', 'google*.html'],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
